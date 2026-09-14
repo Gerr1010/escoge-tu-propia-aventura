@@ -6,5 +6,7 @@ namespace LogicaNegocio
 {
     public enum Estado
     {
+        Borrador = 1,
+        Publicada = 2
     }
 }

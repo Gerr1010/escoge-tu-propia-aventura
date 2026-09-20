@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace LogicaNegocio
+namespace LogicaNegocio.EntidadesNegocio
 {
     public enum Rol
     {
-        Administrador = 1,
-        Lector = 2
+        Administrador,
+        Lector
     }
 }

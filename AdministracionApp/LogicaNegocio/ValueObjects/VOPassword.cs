@@ -1,0 +1,48 @@
+﻿using Excepciones;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace LogicaNegocio.ValueObjects
+{
+    [Owned]
+    public class VOPassword
+    {
+        public string Valor { get; private set; }
+
+        public VOPassword(string valor)
+        {
+            Valor = valor;
+            ValidarDatos();
+        }
+
+        public void ValidarDatos()
+        {
+            if (Valor.Trim().Length < 8)
+            {
+                throw new PasswordInvalidaException("La contraseña debe tener al menos 8 caracteres");
+            }
+
+            if (!Valor.Any(char.IsUpper))
+            {
+                throw new PasswordInvalidaException("La contraseña debe incluir al menos una letra mayúscula");
+            }
+
+            if (!Valor.Any(char.IsLower))
+            {
+                throw new PasswordInvalidaException("La contraseña debe incluir al menos una letra minúscula");
+            }
+
+            if (!Valor.Any(char.IsDigit))
+            {
+                throw new PasswordInvalidaException("La contraseña debe incluir al menos un número");
+            }
+
+            if (!Valor.Any(c => !char.IsLetterOrDigit(c)))
+            {
+                throw new PasswordInvalidaException("La contraseña debe incluir al menos un carácter especial");
+            }
+        }
+    }
+}

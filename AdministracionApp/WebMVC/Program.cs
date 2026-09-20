@@ -1,7 +1,15 @@
+using LogicaAccesoDatos;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+string cadenaConexion = builder.Configuration.GetConnectionString("CadenaConexion");
+
+builder.Services.AddDbContext<EscogeTuAventuraContext>(options =>
+    options.UseSqlServer(cadenaConexion));
 
 var app = builder.Build();
 

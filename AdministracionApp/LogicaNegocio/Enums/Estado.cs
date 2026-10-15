@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace LogicaNegocio.EntidadesNegocio
+namespace LogicaNegocio.Enums
 {
     public enum Estado
     {

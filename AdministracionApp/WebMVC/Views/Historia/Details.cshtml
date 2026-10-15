@@ -1,0 +1,60 @@
+@model CasosDeUso.DTOs.DTOHistoria.DTOHistoriaDetalle
+
+@{
+    ViewData["Title"] = "Detalles de historia";
+}
+
+<div class="d-flex align-items-center justify-content-center" style="min-height:75vh;">
+    <div class="card shadow-sm" style="width:720px;">
+        <div class="card-body p-4">
+            <div class="text-center mb-3">
+                <h3 class="mt-2">Detalles de la historia</h3>
+            </div>
+
+            @if (ViewBag.Mensaje != null)
+            {
+                <div class="alert alert-danger">@ViewBag.Mensaje</div>
+            }
+
+            @if (Model != null)
+            {
+                <dl class="row">
+                    <dt class="col-sm-4">Id</dt>
+                    <dd class="col-sm-8">@Model.Id</dd>
+
+                    <dt class="col-sm-4">Título</dt>
+                    <dd class="col-sm-8">@Model.Titulo</dd>
+
+                    <dt class="col-sm-4">Sinopsis</dt>
+                    <dd class="col-sm-8">@Model.Sinopsis</dd>
+
+                    <dt class="col-sm-4">Estado</dt>
+                    <dd class="col-sm-8">@Model.Estado</dd>
+
+                    <dt class="col-sm-4">Categorías</dt>
+                    <dd class="col-sm-8">@Model.Categorias</dd>
+
+                    <dt class="col-sm-4">Título capítulo inicial</dt>
+                    <dd class="col-sm-8">@Model.TituloCapituloInicial</dd>
+
+                    <dt class="col-sm-4">Texto capítulo inicial</dt>
+                    <dd class="col-sm-8"><pre style="white-space:pre-wrap;">@Model.TextoCapituloInicial</pre></dd>
+                </dl>
+
+                <div class="text-center mt-3">
+                    <a asp-controller="Historia" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary me-2">Editar</a>
+                    <a asp-controller="Historia" asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger me-2">Eliminar</a>
+                    <a asp-controller="Historia" asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning">No se encontró la historia solicitada.</div>
+
+                <div class="text-center mt-3">
+                    <a asp-controller="Historia" asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

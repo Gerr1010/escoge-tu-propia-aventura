@@ -6,12 +6,11 @@ namespace LogicaNegocio.EntidadesNegocio
 {
     public class Intermedio : Capitulo
     {
-        public List<Opcion> Opciones { get; set; }
-        
-        public Intermedio(string titulo, string texto, Historia historia, List<Opcion> opciones)
-            : base(titulo, texto, historia)
+        public List<Opcion> Opciones { get; set; } = new List<Opcion>();
+
+        public Intermedio(string titulo, string texto)
+            : base(titulo, texto)
         {
-            Opciones = opciones;
             Validar();
         }
 

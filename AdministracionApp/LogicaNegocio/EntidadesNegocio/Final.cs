@@ -8,8 +8,8 @@ namespace LogicaNegocio.EntidadesNegocio
     {
         public int CantVecesLectoresLlegaron { get; set; }
 
-        public Final(string titulo, string texto, Historia historia)
-            : base(titulo, texto, historia)
+        public Final(string titulo, string texto)
+            : base(titulo, texto)
         {
             CantVecesLectoresLlegaron = 0;
             Validar();

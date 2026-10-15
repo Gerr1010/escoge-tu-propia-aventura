@@ -1,4 +1,5 @@
 ﻿using Excepciones;
+using LogicaNegocio.Enums;
 using LogicaNegocio.InterfacesDominio;
 using LogicaNegocio.ValueObjects;
 using System;

@@ -11,15 +11,13 @@ namespace LogicaNegocio.EntidadesNegocio
         public int Id { get; set; }
         public string Titulo { get; set; }
         public string Texto { get; set; }
-        public Historia Historia { get; set; }
 
         protected Capitulo() { }
 
-        protected Capitulo(string titulo, string texto, Historia historia)
+        protected Capitulo(string titulo, string texto)
         {
             Titulo = titulo;
             Texto = texto;
-            Historia = historia;
         }
 
         public virtual void Validar()

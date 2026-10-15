@@ -28,20 +28,30 @@ namespace WebMVC.Controllers
             RepoCapitulo = repoCapitulo;
         }
 
-        // GET: HistoriaController
         public ActionResult Index()
         {
-            IEnumerable<DTOListadoHistoria> historias = CUListadoHistoria.Ejecutar();
+            IEnumerable<DTOListadoHistoria> historias = new List<DTOListadoHistoria>();
+            try
+            {
+                historias = CUListadoHistoria.Ejecutar();
+            }
+            catch
+            {
+                ViewBag.Mensaje = "Error";
+            }
             return View(historias);
         }
 
-        // GET: HistoriaController/Details/5
         public ActionResult Details(int id)
         {
+            DTOHistoriaDetalle dtoHistoria = new DTOHistoriaDetalle();
             try
             {
-                DTOHistoriaDetalle historia = CUDetalleHistoria.Ejecutar(id);
-                return View(historia);
+                if (id <= 0)
+                {
+                    throw new HistoriaInvalidaException("El id no es correcto");
+                }
+                dtoHistoria = CUDetalleHistoria.Ejecutar(id);
             }
             catch (HistoriaInvalidaException ex)
             {
@@ -51,7 +61,7 @@ namespace WebMVC.Controllers
             {
                 ViewBag.Mensaje = "Error";
             }
-            return View();
+            return View(dtoHistoria);
         }
 
         // GET: HistoriaController/Create
@@ -68,8 +78,15 @@ namespace WebMVC.Controllers
         {
             try
             {
-                CUAltaHistoria.Ejecutar(dtoHistoria);
-                return RedirectToAction(nameof(Index));
+                if (ModelState.IsValid)
+                {
+                    CUAltaHistoria.Ejecutar(dtoHistoria);
+                    return RedirectToAction(nameof(Index));
+                }
+                else
+                {
+                    throw new HistoriaInvalidaException("Los datos no son correctos");
+                }
             }
             catch (HistoriaInvalidaException ex)
             {
@@ -77,7 +94,7 @@ namespace WebMVC.Controllers
             }
             catch (Exception ex)
             {
-                ViewBag.Mensaje = ex.Message;
+                ViewBag.Mensaje = "Error";
             }
 
             CargarListasDelFormulario();
@@ -87,7 +104,7 @@ namespace WebMVC.Controllers
         private void CargarListasDelFormulario()
         {
             ViewBag.Categorias = CUListadoCategoria.Ejecutar();
-            ViewBag.Capitulos = MapperCapitulo.ListadoIntermedioToListadoDTOCapitulo(RepoCapitulo.FindAllIntermedios());
+            ViewBag.Capitulos = CUListadoIntermedio.Ejecutar();
         }
     }
 }

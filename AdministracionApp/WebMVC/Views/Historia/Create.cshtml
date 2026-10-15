@@ -51,7 +51,7 @@
                 <div class="mb-3">
                     <label asp-for="CapituloInicialId" class="form-label">Capítulo inicial</label>
                     <select asp-for="CapituloInicialId" class="form-select">
-                        <option value="">-- Seleccione un capítulo inicial --</option>
+                        <option value="0">-- Seleccione un capítulo inicial --</option>
                         @if (ViewBag.Capitulos != null)
                         {
                             foreach (var cap in ViewBag.Capitulos)

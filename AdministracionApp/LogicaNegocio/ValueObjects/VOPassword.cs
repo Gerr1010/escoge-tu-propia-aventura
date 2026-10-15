@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Text;
 
 namespace LogicaNegocio.ValueObjects
@@ -9,6 +10,8 @@ namespace LogicaNegocio.ValueObjects
     [Owned]
     public class VOPassword
     {
+        [Required(ErrorMessage = "La contraseña es requerida")]
+        [StringLength(100, MinimumLength = 8, ErrorMessage = "La contraseña debe tener entre 8 y 100 caracteres")]
         public string Valor { get; private set; }
 
         public VOPassword(string valor)

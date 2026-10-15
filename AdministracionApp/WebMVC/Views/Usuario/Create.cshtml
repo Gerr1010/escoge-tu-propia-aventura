@@ -1,0 +1,71 @@
+@model CasosDeUso.DTOs.DTOUsuario.DTOUsuario
+
+@{
+    ViewData["Title"] = "Crear usuario";
+}
+
+<div class="d-flex align-items-center justify-content-center" style="min-height:75vh;">
+    <div class="card shadow-sm" style="width:540px;">
+        <div class="card-body p-4">
+            <div class="text-center mb-3">
+                <h3 class="mt-2">Crear usuario</h3>
+                <p class="text-muted small">Rellena los datos para crear un nuevo usuario</p>
+            </div>
+
+            @if (ViewBag.Mensaje != null)
+            {
+                <div class="alert alert-danger">@ViewBag.Mensaje</div>
+            }
+
+            <form asp-action="Create" asp-controller="Usuario" method="post" novalidate>
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="NombreCompleto" class="form-label">Nombre completo</label>
+                    <input asp-for="NombreCompleto" class="form-control" placeholder="Nombre completo" />
+                    <span asp-validation-for="NombreCompleto" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Email</label>
+                    <input asp-for="Email" type="email" class="form-control" placeholder="correo@ejemplo.com" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="NombreUsuario" class="form-label">Nombre de usuario</label>
+                    <input asp-for="NombreUsuario" class="form-control" placeholder="Nombre de usuario" />
+                    <span asp-validation-for="NombreUsuario" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">Contraseña</label>
+                    <input asp-for="Password" type="password" class="form-control" placeholder="Contraseña" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Rol" class="form-label">Rol</label>
+                    <select asp-for="Rol" class="form-select">
+                        <option value="">Elegir opción</option>
+                        <option value="Administrador">Administrador</option>
+                        <option value="Lector">Lector</option>
+                    </select>
+                    <span asp-validation-for="Rol" class="text-danger small"></span>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">Crear</button>
+                </div>
+            </form>
+
+            <div class="text-center mt-3">
+                <a asp-controller="Usuario" asp-action="Index">Volver al listado</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<partial name="_ValidationScriptsPartial" />

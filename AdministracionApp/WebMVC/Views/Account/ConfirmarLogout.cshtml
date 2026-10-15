@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "Cerrar sesión";
+}
+
+<div class="d-flex align-items-center justify-content-center" style="min-height:75vh;">
+    <div class="card shadow-sm" style="width:420px;">
+        <div class="card-body p-4 text-center">
+            <h3 class="mb-3">¿Está seguro que desea cerrar sesión?</h3>
+            <p class="text-muted small mb-4">Al cerrar sesión se eliminará su información de sesión actual.</p>
+
+            <form asp-action="LogoutConfirmado" asp-controller="Account" method="post">
+                @Html.AntiForgeryToken()
+                <div class="d-flex justify-content-center gap-2">
+                    <button type="submit" class="btn btn-danger">Cerrar sesión</button>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

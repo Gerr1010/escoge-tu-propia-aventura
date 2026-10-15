@@ -17,7 +17,7 @@ namespace LogicaAccesoDatos.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.11")
+                .HasAnnotation("ProductVersion", "10.0.13")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -80,9 +80,6 @@ namespace LogicaAccesoDatos.Migrations
                         .HasMaxLength(13)
                         .HasColumnType("nvarchar(13)");
 
-                    b.Property<int>("HistoriaId")
-                        .HasColumnType("int");
-
                     b.Property<string>("Texto")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -92,8 +89,6 @@ namespace LogicaAccesoDatos.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("HistoriaId");
 
                     b.ToTable("Capitulos");
 
@@ -289,20 +284,9 @@ namespace LogicaAccesoDatos.Migrations
                     b.Navigation("Historia");
                 });
 
-            modelBuilder.Entity("LogicaNegocio.EntidadesNegocio.Capitulo", b =>
-                {
-                    b.HasOne("LogicaNegocio.EntidadesNegocio.Historia", "Historia")
-                        .WithMany("Capitulos")
-                        .HasForeignKey("HistoriaId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Historia");
-                });
-
             modelBuilder.Entity("LogicaNegocio.EntidadesNegocio.Historia", b =>
                 {
-                    b.HasOne("LogicaNegocio.EntidadesNegocio.Capitulo", "CapituloInicial")
+                    b.HasOne("LogicaNegocio.EntidadesNegocio.Intermedio", "CapituloInicial")
                         .WithMany()
                         .HasForeignKey("CapituloInicialId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -405,11 +389,6 @@ namespace LogicaAccesoDatos.Migrations
 
                     b.Navigation("Password")
                         .IsRequired();
-                });
-
-            modelBuilder.Entity("LogicaNegocio.EntidadesNegocio.Historia", b =>
-                {
-                    b.Navigation("Capitulos");
                 });
 
             modelBuilder.Entity("LogicaNegocio.EntidadesNegocio.Intermedio", b =>

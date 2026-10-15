@@ -25,14 +25,7 @@ namespace LogicaAccesoDatos
         {
             base.OnModelCreating(modelBuilder);
 
-            // Historia (1) --- (*) Capitulo
-            modelBuilder.Entity<Capitulo>()
-                .HasOne(c => c.Historia)
-                .WithMany(h => h.Capitulos)
-                .HasForeignKey("HistoriaId")
-                .OnDelete(DeleteBehavior.Cascade);
-
-            // Historia (1) --- (1) Capitulo inicial
+            // Historia (*) --- (1) Capitulo inicial
             modelBuilder.Entity<Historia>()
                 .HasOne(h => h.CapituloInicial)
                 .WithMany()
@@ -44,7 +37,7 @@ namespace LogicaAccesoDatos
                 .HasMany(h => h.Categorias)
                 .WithMany();
 
-            // Opcion -> Capitulo origen y destino (Restrict para evitar cascada múltiple)
+            // Opcion -> Capitulo origen y destino
             modelBuilder.Entity<Opcion>()
                 .HasOne(o => o.CapituloOrigen)
                 .WithMany(ci => ci.Opciones)
@@ -64,7 +57,7 @@ namespace LogicaAccesoDatos
                 .HasForeignKey("CapituloActualId")
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // Lectura -> Final alcanzado (OPCIONAL)
+            // Lectura -> Final alcanzado (opcional)
             modelBuilder.Entity<Lectura>()
                 .HasOne(l => l.FinalAlcanzado)
                 .WithMany()

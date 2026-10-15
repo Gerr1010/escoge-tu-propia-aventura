@@ -1,8 +1,9 @@
 ﻿using Excepciones;
+using LogicaNegocio.Enums;
+using LogicaNegocio.InterfacesRepositorio;
 using LogicaNegocio.InterfacesDominio;
-using System;
 using System.Collections.Generic;
-using System.Text;
+using System.Linq;
 
 namespace LogicaNegocio.EntidadesNegocio
 {
@@ -12,21 +13,21 @@ namespace LogicaNegocio.EntidadesNegocio
         public string Titulo { get; set; }
         public string Sinopsis { get; set; }
         public Estado Estado { get; set; }
-        public Capitulo CapituloInicial { get; set; }
+        public Intermedio CapituloInicial { get; set; }
         public List<Categoria> Categorias { get; set; }
-        public List<Capitulo> Capitulos { get; set; }
 
-        public Historia(string titulo, string sinopsis, List<Categoria> categorias, Capitulo capituloInicial)
+        public Historia() { }
+
+        public Historia(string titulo, string sinopsis, List<Categoria> categorias, Intermedio capituloInicial)
         {
             Titulo = titulo;
             Sinopsis = sinopsis;
-            Estado = Estado.Borrador;
-            CapituloInicial = capituloInicial;
             Categorias = categorias;
-            Capitulos = new List<Capitulo>();
-        }
+            CapituloInicial = capituloInicial;
+            Estado = Estado.Borrador;
 
-        public Historia() { }
+            Validar();
+        }
 
         public void Validar()
         {
@@ -38,6 +39,9 @@ namespace LogicaNegocio.EntidadesNegocio
 
             if (Categorias == null || !Categorias.Any())
                 throw new HistoriaInvalidaException("La historia debe tener al menos una categoría");
+
+            if (CapituloInicial == null)
+                throw new HistoriaInvalidaException("La historia debe tener un capítulo inicial");
         }
     }
 }

@@ -19,6 +19,10 @@ namespace LogicaNegocio.ValueObjects
 
         public void ValidarDatos()
         {
+            if (string.IsNullOrWhiteSpace(Valor))
+            {
+                throw new PasswordInvalidaException("La contraseña no puede estar vacía");
+            }
             if (Valor.Trim().Length < 8)
             {
                 throw new PasswordInvalidaException("La contraseña debe tener al menos 8 caracteres");

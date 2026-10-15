@@ -33,16 +33,30 @@ namespace WebMVC.Controllers
         {
             try
             {
-                CUAltaUsuario.Ejecutar(dtoUsuario);
-                //return RedirectToAction(nameof(Index));
+                if (ModelState.IsValid)
+                {
+                    CUAltaUsuario.Ejecutar(dtoUsuario);
+                }
+                else
+                {
+                    throw new UsuarioInvalidoException("Los datos no son correctos");
+                }
             }
             catch (UsuarioInvalidoException ex)
             {
                 ViewBag.Mensaje = ex.Message;
             }
-            catch (Exception ex)
+            catch (EmailInvalidoException ex)
             {
                 ViewBag.Mensaje = ex.Message;
+            }
+            catch (PasswordInvalidaException ex)
+            {
+                ViewBag.Mensaje = ex.Message;
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Mensaje = "Error";
             }
             return View();
         }

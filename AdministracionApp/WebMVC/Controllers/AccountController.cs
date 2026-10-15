@@ -28,20 +28,32 @@ namespace WebMVC.Controllers
         {
             try
             {
-                Usuario usuario = CULogin.Ejecutar(dtoLogin);
+                if (ModelState.IsValid)
+                {
+                    Usuario usuario = CULogin.Ejecutar(dtoLogin);
 
-                HttpContext.Session.SetString("id", usuario.Id.ToString());
-                HttpContext.Session.SetString("nombreUsuario", usuario.NombreUsuario);
-                HttpContext.Session.SetString("rol", usuario.Rol.ToString());
+                    HttpContext.Session.SetString("id", usuario.Id.ToString());
+                    HttpContext.Session.SetString("nombreUsuario", usuario.NombreUsuario);
+                    HttpContext.Session.SetString("rol", usuario.Rol.ToString());
 
-                return RedirectToAction("Index", "Home");
+                    return RedirectToAction("Index", "Home");
+                }
+                else
+                {
+                    throw new UsuarioInvalidoException("Los datos no son correctos");
+                }
             }
             catch (UsuarioInvalidoException ex)
             {
                 ViewBag.Mensaje = ex.Message;
-                return View(dtoLogin);
             }
+            catch (Exception ex)
+            {
+                ViewBag.Mensaje = "Error";
+            }
+            return View(dtoLogin);
         }
+
         // GET: AccountController/Logout
         public ActionResult ConfirmarLogout()
         {

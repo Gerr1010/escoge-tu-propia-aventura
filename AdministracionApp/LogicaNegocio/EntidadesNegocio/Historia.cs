@@ -4,13 +4,18 @@ using LogicaNegocio.InterfacesRepositorio;
 using LogicaNegocio.InterfacesDominio;
 using System.Collections.Generic;
 using System.Linq;
+using System.ComponentModel.DataAnnotations;
 
 namespace LogicaNegocio.EntidadesNegocio
 {
     public class Historia : IValidable
     {
         public int Id { get; set; }
+        [Required(ErrorMessage = "El título es requerido")]
+        [StringLength(100, ErrorMessage = "El título no puede superar los 100 caracteres")]
         public string Titulo { get; set; }
+        [Required(ErrorMessage = "La sinopsis es requerida")]
+        [StringLength(500, ErrorMessage = "La sinopsis no puede superar los 500 caracteres")]
         public string Sinopsis { get; set; }
         public Estado Estado { get; set; }
         public Intermedio CapituloInicial { get; set; }

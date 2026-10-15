@@ -4,6 +4,7 @@ using LogicaNegocio.InterfacesDominio;
 using LogicaNegocio.ValueObjects;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Text;
 
 namespace LogicaNegocio.EntidadesNegocio
@@ -11,8 +12,12 @@ namespace LogicaNegocio.EntidadesNegocio
     public class Usuario : IValidable
     {
         public int Id { get; set; }
+        [Required(ErrorMessage = "El nombre completo es requerido")]
+        [StringLength(100, ErrorMessage = "El nombre completo no puede superar los 100 caracteres")]
         public string NombreCompleto { get; set; }
         public VOEmail Email { get; set; }
+        [Required(ErrorMessage = "El nombre de usuario es requerido")]
+        [StringLength(50, ErrorMessage = "El nombre de usuario no puede superar los 50 caracteres")]
         public string NombreUsuario { get; set; }
         public VOPassword Password { get; set; }
         public Rol Rol { get; set; }

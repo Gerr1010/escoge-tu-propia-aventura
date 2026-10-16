@@ -1,0 +1,122 @@
+@model CasosDeUso.DTOs.DTOHistoria.DTOHistoriaDetalle
+
+@{
+    ViewData["Title"] = "Editar historia";
+}
+
+<div class="d-flex align-items-center justify-content-center" style="min-height:75vh;">
+    <div class="card shadow-sm" style="width:720px;">
+        <div class="card-body p-4">
+            <div class="text-center mb-3">
+                <h3 class="mt-2">Editar historia</h3>
+                <p class="text-muted small">Modifica los datos de la historia</p>
+            </div>
+
+            @if (ViewBag.Mensaje != null)
+            {
+                <div class="alert alert-danger">@ViewBag.Mensaje</div>
+            }
+
+            @if (Model != null && Model.Id > 0)
+            {
+                <form asp-action="Edit" asp-controller="Historia" asp-route-id="@Model.Id" method="post" novalidate>
+                    @Html.AntiForgeryToken()
+
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+                    @Html.HiddenFor(model => model.Id)
+
+                    <div class="mb-3">
+                        <label asp-for="Titulo" class="form-label">Título</label>
+                        <input asp-for="Titulo" class="form-control" />
+                        <span asp-validation-for="Titulo" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Sinopsis" class="form-label">Sinopsis</label>
+                        <textarea asp-for="Sinopsis" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Sinopsis" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Estado" class="form-label">Estado</label>
+                        <select asp-for="Estado" class="form-select">
+                            @if (Model != null && Model.Estado == "Borrador")
+                            {
+                                <option value="Borrador" selected>Borrador</option>
+                            }
+                            else
+                            {
+                                <option value="Borrador">Borrador</option>
+                            }
+
+                            @if (Model != null && Model.Estado == "Publicada")
+                            {
+                                <option value="Publicada" selected>Publicada</option>
+                            }
+                            else
+                            {
+                                <option value="Publicada">Publicada</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Estado" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Categorías</label>
+                        <div>
+                            @if (ViewBag.Categorias != null)
+                            {
+                                foreach (var cat in ViewBag.Categorias)
+                                {
+                                    var isChecked = Model != null && Model.CategoriasIds != null && Model.CategoriasIds.Contains(cat.Id);
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="checkbox" name="CategoriasIds" value="@cat.Id" @(isChecked ? "checked" : "") id="cat_@cat.Id" />
+                                        <label class="form-check-label" for="cat_@cat.Id">@cat.Nombre</label>
+                                    </div>
+                                }
+                            }
+                        </div>
+                        <span asp-validation-for="CategoriasIds" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="CapituloInicialId" class="form-label">Capítulo inicial</label>
+                        <select asp-for="CapituloInicialId" class="form-select">
+                            <option value="0">-- Seleccione un capítulo inicial --</option>
+                            @if (ViewBag.Capitulos != null)
+                            {
+                                foreach (var cap in ViewBag.Capitulos)
+                                {
+                                    if (Model != null && Model.CapituloInicialId == cap.Id)
+                                    {
+                                        <option value="@cap.Id" selected>@cap.Titulo</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@cap.Id">@cap.Titulo</option>
+                                    }
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="CapituloInicialId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            }
+            else
+            {
+                <div class="alert alert-warning">No se encontró la historia solicitada.</div>
+            }
+
+            <div class="text-center mt-3">
+                <a asp-controller="Historia" asp-action="Index">Volver al listado</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<partial name="_ValidationScriptsPartial" />

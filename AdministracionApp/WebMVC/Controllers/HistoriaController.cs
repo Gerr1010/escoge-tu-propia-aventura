@@ -13,19 +13,24 @@ namespace WebMVC.Controllers
     {
         private ICUAltaHistoria CUAltaHistoria { get; set; }
         private ICUListadoHistoria CUListadoHistoria { get; set; }
-        private ICUDetalleHistoria CUDetalleHistoria { get; set; }
+        private ICUBuscarHistoria CUBuscarHistoria { get; set; }
         private ICUListadoCategoria CUListadoCategoria { get; set; }
         private ICUListadoIntermedio CUListadoIntermedio { get; set; }
-        private IRepositorioCapitulo RepoCapitulo { get; set; }
+        private ICUEliminarHistoria CUEliminarHistoria { get; set; }
+        private ICUModificarHistoria CUModificarHistoria { get; set; }
 
-        public HistoriaController(ICUAltaHistoria cuAltaHistoria, ICUListadoHistoria cuListadoHistoria, ICUDetalleHistoria cuDetalleHistoria, ICUListadoCategoria cuListadoCategoria, ICUListadoIntermedio cuListadoIntermedio, IRepositorioCapitulo repoCapitulo)
+        public HistoriaController(ICUAltaHistoria cuAltaHistoria, ICUListadoHistoria cuListadoHistoria,
+            ICUBuscarHistoria cuBuscarHistoria, ICUListadoCategoria cuListadoCategoria,
+            ICUListadoIntermedio cuListadoIntermedio, ICUEliminarHistoria cuEliminarHistoria,
+            ICUModificarHistoria cuModificarHistoria)
         {
             CUAltaHistoria = cuAltaHistoria;
             CUListadoHistoria = cuListadoHistoria;
-            CUDetalleHistoria = cuDetalleHistoria;
+            CUBuscarHistoria = cuBuscarHistoria;
             CUListadoCategoria = cuListadoCategoria;
             CUListadoIntermedio = cuListadoIntermedio;
-            RepoCapitulo = repoCapitulo;
+            CUEliminarHistoria = cuEliminarHistoria;
+            CUModificarHistoria = cuModificarHistoria;
         }
 
         public ActionResult Index()
@@ -51,7 +56,7 @@ namespace WebMVC.Controllers
                 {
                     throw new HistoriaInvalidaException("El id no es correcto");
                 }
-                dtoHistoria = CUDetalleHistoria.Ejecutar(id);
+                dtoHistoria = CUBuscarHistoria.Ejecutar(id);
             }
             catch (HistoriaInvalidaException ex)
             {
@@ -105,6 +110,126 @@ namespace WebMVC.Controllers
         {
             ViewBag.Categorias = CUListadoCategoria.Ejecutar();
             ViewBag.Capitulos = CUListadoIntermedio.Ejecutar();
+        }
+
+        // GET: HistoriaController/Delete/5
+        public ActionResult Delete(int id)
+        {
+            DTOHistoriaDetalle dtoHistoria = new DTOHistoriaDetalle();
+            try
+            {
+                if (id <= 0)
+                {
+                    throw new HistoriaInvalidaException("El id no es correcto");
+                }
+                dtoHistoria = CUBuscarHistoria.Ejecutar(id);
+            }
+            catch (HistoriaInvalidaException ex)
+            {
+                ViewBag.Mensaje = ex.Message;
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Mensaje = "Error";
+            }
+            return View(dtoHistoria);
+        }
+
+        // POST: HistoriaController/Delete/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Delete(int id, DTOHistoriaDetalle dtoHistoria)
+        {
+            try
+            {
+                if (id <= 0)
+                {
+                    throw new HistoriaInvalidaException("El id no es correcto");
+                }
+
+                if (id != dtoHistoria.Id)
+                {
+                    throw new HistoriaInvalidaException("Los ids no coinciden");
+                }
+                CUEliminarHistoria.Ejecutar(id);
+
+                return RedirectToAction(nameof(Index));
+            }
+            catch (HistoriaInvalidaException ex)
+            {
+                ViewBag.Mensaje = ex.Message;
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Mensaje = "Error";
+            }
+
+            return View(dtoHistoria);
+        }
+
+        // GET: HistoriaController/Edit/5
+        public ActionResult Edit(int id)
+        {
+            DTOHistoriaDetalle dtoHistoria = new DTOHistoriaDetalle();
+            try
+            {
+                if (id <= 0)
+                {
+                    throw new HistoriaInvalidaException("El id no es correcto");
+                }
+                dtoHistoria = CUBuscarHistoria.Ejecutar(id);
+            }
+            catch (HistoriaInvalidaException ex)
+            {
+                ViewBag.Mensaje = ex.Message;
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Mensaje = "Error";
+            }
+
+            CargarListasDelFormulario();
+            return View(dtoHistoria);
+        }
+
+        // POST: HistoriaController/Edit/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Edit(int id, DTOHistoriaDetalle dtoHistoria)
+        {
+            try
+            {
+                if (id <= 0)
+                {
+                    throw new HistoriaInvalidaException("El id no es correcto");
+                }
+
+                if (id != dtoHistoria.Id)
+                {
+                    throw new HistoriaInvalidaException("Los ids no coinciden");
+                }
+
+                if (ModelState.IsValid)
+                {
+                    CUModificarHistoria.Ejecutar(dtoHistoria);
+                    return RedirectToAction(nameof(Index));
+                }
+                else
+                {
+                    throw new HistoriaInvalidaException("Los datos no son correctos");
+                }
+            }
+            catch (HistoriaInvalidaException ex)
+            {
+                ViewBag.Mensaje = ex.Message;
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Mensaje = "Error";
+            }
+
+            CargarListasDelFormulario();
+            return View(dtoHistoria);
         }
     }
 }

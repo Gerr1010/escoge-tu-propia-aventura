@@ -1,5 +1,6 @@
 ﻿using Excepciones;
 using LogicaNegocio.EntidadesNegocio;
+using LogicaNegocio.Enums;
 using LogicaNegocio.InterfacesRepositorio;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -67,6 +68,18 @@ namespace LogicaAccesoDatos
             if (historiaBuscada == null)
             {
                 throw new HistoriaInvalidaException("No existe una historia con ese id");
+            }
+
+            //al publicar, la estructura de la historia tiene que estar completa
+            if (item.Estado == Estado.Publicada)
+            {
+                //se cargan en memoria los intermedios con sus opciones, para poder recorrerlos
+                Contexto.Capitulos.OfType<Intermedio>()
+                    .Include(c => c.Opciones)
+                    .ThenInclude(o => o.CapituloDestino)
+                    .ToList();
+
+                historiaBuscada.ValidarEstructura();
             }
 
             //el capítulo inicial no se puede modificar si ya tiene capítulos enlazados

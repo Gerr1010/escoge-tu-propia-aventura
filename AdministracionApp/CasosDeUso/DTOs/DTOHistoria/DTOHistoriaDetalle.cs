@@ -18,16 +18,17 @@ namespace CasosDeUso.DTOs.DTOHistoria
         [AllowedValues("Borrador", "Publicada", ErrorMessage = "El estado indicado no es válido")]
         public string Estado { get; set; }
 
-        public string Categorias { get; set; }
+        public string? Categorias { get; set; }
 
         [Required(ErrorMessage = "Debe seleccionar al menos una categoría")]
         [Length(1, 100, ErrorMessage = "Debe seleccionar al menos una categoría")]
         public List<int> CategoriasIds { get; set; }
 
-        [Range(1, int.MaxValue, ErrorMessage = "Debe seleccionar un capítulo inicial")]
-        public int CapituloInicialId { get; set; }
-
+        [Required(ErrorMessage = "El título del capítulo inicial es requerido")]
+        [StringLength(100, ErrorMessage = "El título del capítulo inicial no puede superar los 100 caracteres")]
         public string TituloCapituloInicial { get; set; }
+
+        [Required(ErrorMessage = "El texto del capítulo inicial es requerido")]
         public string TextoCapituloInicial { get; set; }
     }
 }

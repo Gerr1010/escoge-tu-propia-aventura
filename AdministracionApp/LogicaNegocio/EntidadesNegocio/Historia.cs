@@ -23,13 +23,15 @@ namespace LogicaNegocio.EntidadesNegocio
 
         public Historia() { }
 
-        public Historia(string titulo, string sinopsis, List<Categoria> categorias, Intermedio capituloInicial)
+        public Historia(string titulo, string sinopsis, List<Categoria> categorias, string tituloCapituloInicial, string textoCapituloInicial)
         {
             Titulo = titulo;
             Sinopsis = sinopsis;
             Categorias = categorias;
-            CapituloInicial = capituloInicial;
             Estado = Estado.Borrador;
+
+            Intermedio capituloInicial = new Intermedio(tituloCapituloInicial, textoCapituloInicial);
+            CapituloInicial = capituloInicial;
 
             Validar();
         }

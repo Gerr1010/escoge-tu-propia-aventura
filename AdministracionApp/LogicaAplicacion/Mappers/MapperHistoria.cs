@@ -11,7 +11,7 @@ namespace LogicaAplicacion.Mappers
     public class MapperHistoria
     {
         // Alta
-        public static Historia DTOHistoriaToHistoria(DTOHistoria dtoHistoria, List<Categoria> categorias, Intermedio capituloInicial)
+        public static Historia DTOHistoriaToHistoria(DTOHistoria dtoHistoria, List<Categoria> categorias)
         {
             if (dtoHistoria == null)
             {
@@ -22,12 +22,13 @@ namespace LogicaAplicacion.Mappers
                 dtoHistoria.Titulo,
                 dtoHistoria.Sinopsis,
                 categorias,
-                capituloInicial
+                dtoHistoria.TituloCapituloInicial,
+                dtoHistoria.TextoCapituloInicial
             );
         }
 
-        // Modificación
-        public static Historia DTOHistoriaDetalleToHistoria(DTOHistoriaDetalle dtoHistoria, List<Categoria> categorias, Intermedio capituloInicial)
+        // Update
+        public static Historia DTOHistoriaDetalleToHistoria(DTOHistoriaDetalle dtoHistoria, List<Categoria> categorias)
         {
             if (dtoHistoria == null)
             {
@@ -53,7 +54,7 @@ namespace LogicaAplicacion.Mappers
                 Sinopsis = dtoHistoria.Sinopsis,
                 Categorias = categorias,
                 Estado = estado,
-                CapituloInicial = capituloInicial
+                CapituloInicial = new Intermedio(dtoHistoria.TituloCapituloInicial, dtoHistoria.TextoCapituloInicial)
             };
         }
 
@@ -84,7 +85,6 @@ namespace LogicaAplicacion.Mappers
                 Estado = historia.Estado.ToString(),
                 Categorias = string.Join(", ", historia.Categorias.Select(c => c.Nombre)),
                 CategoriasIds = historia.Categorias.Select(c => c.Id).ToList(),
-                CapituloInicialId = historia.CapituloInicial.Id,
                 TituloCapituloInicial = historia.CapituloInicial.Titulo,
                 TextoCapituloInicial = historia.CapituloInicial.Texto
             };

@@ -69,15 +69,21 @@ namespace LogicaAccesoDatos
                 throw new HistoriaInvalidaException("No existe una historia con ese id");
             }
 
-            // Regla: el capítulo inicial no se puede cambiar si ya tiene capítulos enlazados
-            if (historiaBuscada.CapituloInicial.Id != item.CapituloInicial.Id)
+            //el capítulo inicial no se puede modificar si ya tiene capítulos enlazados
+            Intermedio inicial = historiaBuscada.CapituloInicial;
+            bool cambioInicial = inicial.Titulo != item.CapituloInicial.Titulo
+                              || inicial.Texto != item.CapituloInicial.Texto;
+
+            if (cambioInicial)
             {
-                bool tieneEnlazados = Contexto.Opciones.Any(o => o.CapituloOrigen.Id == historiaBuscada.CapituloInicial.Id);
+                bool tieneEnlazados = Contexto.Opciones.Any(o => o.CapituloOrigen.Id == inicial.Id);
                 if (tieneEnlazados)
                 {
-                    throw new HistoriaInvalidaException("No se puede cambiar el capítulo inicial porque ya tiene capítulos enlazados");
+                    throw new HistoriaInvalidaException("No se puede modificar el capítulo inicial porque ya tiene capítulos enlazados");
                 }
-                historiaBuscada.CapituloInicial = item.CapituloInicial;
+                inicial.Titulo = item.CapituloInicial.Titulo;
+                inicial.Texto = item.CapituloInicial.Texto;
+                inicial.Validar();
             }
 
             historiaBuscada.Titulo = item.Titulo;

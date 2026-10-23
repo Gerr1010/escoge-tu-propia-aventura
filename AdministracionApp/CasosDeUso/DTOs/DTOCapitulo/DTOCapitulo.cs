@@ -15,9 +15,11 @@ namespace CasosDeUso.DTOs.DTOCapitulo
         [Required(ErrorMessage = "El texto es requerido")]
         public string Texto { get; set; }
 
+        [Range(1, int.MaxValue, ErrorMessage = "Debe seleccionar un capítulo antecedente")]
         public int AntecedenteId { get; set; }
 
+        [Required(ErrorMessage = "El texto de la opción es requerido")]
         [StringLength(200, ErrorMessage = "El texto de la opción no puede superar los 200 caracteres")]
-        public string? TextoOpcion { get; set; }
+        public string TextoOpcion { get; set; }
     }
 }

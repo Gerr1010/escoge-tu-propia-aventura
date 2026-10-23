@@ -81,25 +81,15 @@
                     </div>
 
                     <div class="mb-3">
-                        <label asp-for="CapituloInicialId" class="form-label">Capítulo inicial</label>
-                        <select asp-for="CapituloInicialId" class="form-select">
-                            <option value="0">-- Seleccione un capítulo inicial --</option>
-                            @if (ViewBag.Capitulos != null)
-                            {
-                                foreach (var cap in ViewBag.Capitulos)
-                                {
-                                    if (Model != null && Model.CapituloInicialId == cap.Id)
-                                    {
-                                        <option value="@cap.Id" selected>@cap.Titulo</option>
-                                    }
-                                    else
-                                    {
-                                        <option value="@cap.Id">@cap.Titulo</option>
-                                    }
-                                }
-                            }
-                        </select>
-                        <span asp-validation-for="CapituloInicialId" class="text-danger small"></span>
+                        <label asp-for="TituloCapituloInicial" class="form-label">Título del capítulo inicial</label>
+                        <input asp-for="TituloCapituloInicial" class="form-control" />
+                        <span asp-validation-for="TituloCapituloInicial" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="TextoCapituloInicial" class="form-label">Texto del capítulo inicial</label>
+                        <textarea asp-for="TextoCapituloInicial" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="TextoCapituloInicial" class="text-danger small"></span>
                     </div>
 
                     <div class="d-grid">

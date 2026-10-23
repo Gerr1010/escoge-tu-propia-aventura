@@ -50,9 +50,9 @@
                 </div>
 
                 <div class="mb-3">
-                    <label asp-for="AntecedenteId" class="form-label">Capítulo antecedente (obligatorio para capítulos Final)</label>
+                    <label asp-for="AntecedenteId" class="form-label">Capítulo antecedente</label>
                     <select asp-for="AntecedenteId" class="form-select">
-                        <option value="0">-- Ninguno --</option>
+                        <option value="0">-- Seleccione un antecedente --</option>
                         @if (ViewBag.Capitulos != null)
                         {
                             foreach (var cap in ViewBag.Capitulos)
@@ -65,7 +65,7 @@
                 </div>
 
                 <div class="mb-3">
-                    <label asp-for="TextoOpcion" class="form-label">Texto de la opción (obligatorio si elegís un antecedente)</label>
+                    <label asp-for="TextoOpcion" class="form-label">Texto de la opción</label>
                     <input asp-for="TextoOpcion" class="form-control" placeholder="Texto de la opción" />
                     <span asp-validation-for="TextoOpcion" class="text-danger small"></span>
                 </div>
@@ -76,7 +76,7 @@
             </form>
 
             <div class="text-center mt-3">
-                <a asp-controller="Historia" asp-action="Index">Volver al historias</a>
+                <a asp-controller="Historia" asp-action="Index">Volver a historias</a>
             </div>
         </div>
     </div>

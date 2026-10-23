@@ -17,7 +17,11 @@ namespace CasosDeUso.DTOs.DTOHistoria
         [Length(1, 100, ErrorMessage = "Debe seleccionar al menos una categoría")]
         public List<int> CategoriasIds { get; set; }
 
-        [Range(1, int.MaxValue, ErrorMessage = "Debe seleccionar un capítulo inicial")]
-        public int CapituloInicialId { get; set; }
+        [Required(ErrorMessage = "El título del capítulo inicial es requerido")]
+        [StringLength(100, ErrorMessage = "El título del capítulo inicial no puede superar los 100 caracteres")]
+        public string TituloCapituloInicial { get; set; }
+
+        [Required(ErrorMessage = "El texto del capítulo inicial es requerido")]
+        public string TextoCapituloInicial { get; set; }
     }
 }

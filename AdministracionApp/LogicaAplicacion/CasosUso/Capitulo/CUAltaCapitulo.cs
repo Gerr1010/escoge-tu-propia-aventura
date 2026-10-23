@@ -23,34 +23,16 @@ namespace LogicaAplicacion.CasosUso.Capitulos
                 throw new CapituloInvalidoException("Datos incorrectos");
             }
 
-            if (dtoCapitulo.Tipo == "Final" && dtoCapitulo.AntecedenteId <= 0)
+            Intermedio antecedente = RepoCapitulo.FindIntermedioById(dtoCapitulo.AntecedenteId);
+            if (antecedente == null)
             {
-                throw new CapituloInvalidoException("Un capítulo final debe tener un capítulo antecedente");
-            }
-
-            if (dtoCapitulo.AntecedenteId <= 0 && !string.IsNullOrWhiteSpace(dtoCapitulo.TextoOpcion))
-            {
-                throw new CapituloInvalidoException("No se puede ingresar un texto de opción sin elegir un capítulo antecedente");
+                throw new CapituloInvalidoException("El capítulo antecedente no existe o es de tipo final");
             }
 
             Capitulo capitulo = MapperCapitulo.DTOCapituloToCapitulo(dtoCapitulo);
 
-            if (dtoCapitulo.AntecedenteId > 0)
-            {
-                if (string.IsNullOrWhiteSpace(dtoCapitulo.TextoOpcion))
-                {
-                    throw new CapituloInvalidoException("El texto de la opción es requerido");
-                }
-
-                Intermedio antecedente = RepoCapitulo.FindIntermedioById(dtoCapitulo.AntecedenteId);
-                if (antecedente == null)
-                {
-                    throw new CapituloInvalidoException("El capítulo antecedente no existe o es de tipo final");
-                }
-
-                Opcion opcion = new Opcion(dtoCapitulo.TextoOpcion, antecedente, capitulo);
-                antecedente.AgregarOpcion(opcion);
-            }
+            Opcion opcion = new Opcion(dtoCapitulo.TextoOpcion, antecedente, capitulo);
+            antecedente.AgregarOpcion(opcion);
 
             RepoCapitulo.Add(capitulo);
         }

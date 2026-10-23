@@ -12,13 +12,11 @@ namespace LogicaAplicacion.CasosUso.Historias
     {
         public IRepositorioHistoria RepoHistoria { get; set; }
         public IRepositorioCategoria RepoCategoria { get; set; }
-        public IRepositorioCapitulo RepoCapitulo { get; set; }
 
-        public CUModificarHistoria(IRepositorioHistoria repoHistoria, IRepositorioCategoria repoCategoria, IRepositorioCapitulo repoCapitulo)
+        public CUModificarHistoria(IRepositorioHistoria repoHistoria, IRepositorioCategoria repoCategoria)
         {
             RepoHistoria = repoHistoria;
             RepoCategoria = repoCategoria;
-            RepoCapitulo = repoCapitulo;
         }
 
         public void Ejecutar(DTOHistoriaDetalle dtoHistoria)
@@ -34,14 +32,7 @@ namespace LogicaAplicacion.CasosUso.Historias
             }
 
             List<Categoria> categorias = RepoCategoria.ObtenerPorIds(dtoHistoria.CategoriasIds);
-
-            Intermedio capituloInicial = RepoCapitulo.FindIntermedioById(dtoHistoria.CapituloInicialId);
-            if (capituloInicial == null)
-            {
-                throw new HistoriaInvalidaException("El capítulo inicial indicado no existe o no es de tipo intermedio");
-            }
-
-            Historia historiaNueva = MapperHistoria.DTOHistoriaDetalleToHistoria(dtoHistoria, categorias, capituloInicial);
+            Historia historiaNueva = MapperHistoria.DTOHistoriaDetalleToHistoria(dtoHistoria, categorias);
             RepoHistoria.Update(dtoHistoria.Id, historiaNueva);
         }
     }

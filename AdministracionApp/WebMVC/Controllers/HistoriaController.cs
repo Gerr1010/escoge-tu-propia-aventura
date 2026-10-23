@@ -1,5 +1,4 @@
 ﻿using CasosDeUso.DTOs.DTOHistoria;
-using CasosDeUso.InterfacesCasosUso.ICUCapitulo;
 using CasosDeUso.InterfacesCasosUso.ICUCategoria;
 using CasosDeUso.InterfacesCasosUso.ICUHistoria;
 using Excepciones;
@@ -15,20 +14,17 @@ namespace WebMVC.Controllers
         private ICUListadoHistoria CUListadoHistoria { get; set; }
         private ICUBuscarHistoria CUBuscarHistoria { get; set; }
         private ICUListadoCategoria CUListadoCategoria { get; set; }
-        private ICUListadoIntermedio CUListadoIntermedio { get; set; }
         private ICUEliminarHistoria CUEliminarHistoria { get; set; }
         private ICUModificarHistoria CUModificarHistoria { get; set; }
 
         public HistoriaController(ICUAltaHistoria cuAltaHistoria, ICUListadoHistoria cuListadoHistoria,
-            ICUBuscarHistoria cuBuscarHistoria, ICUListadoCategoria cuListadoCategoria,
-            ICUListadoIntermedio cuListadoIntermedio, ICUEliminarHistoria cuEliminarHistoria,
-            ICUModificarHistoria cuModificarHistoria)
+            ICUBuscarHistoria cuBuscarHistoria, ICUListadoCategoria cuListadoCategoria, 
+            ICUEliminarHistoria cuEliminarHistoria, ICUModificarHistoria cuModificarHistoria)
         {
             CUAltaHistoria = cuAltaHistoria;
             CUListadoHistoria = cuListadoHistoria;
             CUBuscarHistoria = cuBuscarHistoria;
             CUListadoCategoria = cuListadoCategoria;
-            CUListadoIntermedio = cuListadoIntermedio;
             CUEliminarHistoria = cuEliminarHistoria;
             CUModificarHistoria = cuModificarHistoria;
         }
@@ -109,7 +105,6 @@ namespace WebMVC.Controllers
         private void CargarListasDelFormulario()
         {
             ViewBag.Categorias = CUListadoCategoria.Ejecutar();
-            ViewBag.Capitulos = CUListadoIntermedio.Ejecutar();
         }
 
         // GET: HistoriaController/Delete/5

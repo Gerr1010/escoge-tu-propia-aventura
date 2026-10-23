@@ -50,5 +50,37 @@ namespace LogicaNegocio.EntidadesNegocio
             if (CapituloInicial == null)
                 throw new HistoriaInvalidaException("La historia debe tener un capítulo inicial");
         }
+
+        public void ValidarEstructura()
+        {
+            List<Capitulo> visitados = new List<Capitulo>();
+            Recorrer(CapituloInicial, visitados);
+
+            foreach (Capitulo capitulo in visitados)
+            {
+                if (capitulo is Intermedio intermedio && intermedio.Opciones.Count == 0)
+                {
+                    throw new HistoriaInvalidaException("No se puede publicar la historia: el capítulo '" + intermedio.Titulo + "' no tiene opciones");
+                }
+            }
+        }
+
+        private void Recorrer(Capitulo capitulo, List<Capitulo> visitados)
+        {
+            if (visitados.Contains(capitulo))
+            {
+                return;
+            }
+
+            visitados.Add(capitulo);
+
+            if (capitulo is Intermedio intermedio)
+            {
+                foreach (Opcion opcion in intermedio.Opciones)
+                {
+                    Recorrer(opcion.CapituloDestino, visitados);
+                }
+            }
+        }
     }
 }

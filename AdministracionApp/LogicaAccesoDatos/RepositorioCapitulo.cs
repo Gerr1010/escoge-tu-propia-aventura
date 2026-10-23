@@ -17,7 +17,8 @@ namespace LogicaAccesoDatos
 
         public void Add(Capitulo item)
         {
-            throw new NotImplementedException();
+            Contexto.Capitulos.Add(item);
+            Contexto.SaveChanges();
         }
 
         public void Delete(int id)

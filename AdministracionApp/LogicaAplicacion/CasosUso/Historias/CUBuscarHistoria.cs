@@ -6,11 +6,11 @@ using LogicaNegocio.InterfacesRepositorio;
 
 namespace LogicaAplicacion.CasosUso.Historias
 {
-    public class CUDetalleHistoria : ICUDetalleHistoria
+    public class CUBuscarHistoria : ICUBuscarHistoria
     {
         private IRepositorioHistoria RepoHistoria { get; set; }
 
-        public CUDetalleHistoria(IRepositorioHistoria repoHistoria)
+        public CUBuscarHistoria(IRepositorioHistoria repoHistoria)
         {
             RepoHistoria = repoHistoria;
         }

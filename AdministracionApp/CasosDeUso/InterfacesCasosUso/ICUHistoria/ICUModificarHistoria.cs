@@ -2,8 +2,8 @@
 
 namespace CasosDeUso.InterfacesCasosUso.ICUHistoria
 {
-    public interface ICUDetalleHistoria
+    public interface ICUModificarHistoria
     {
-        DTOHistoriaDetalle Ejecutar(int id);
+        void Ejecutar(DTOHistoriaDetalle dtoHistoria);
     }
 }

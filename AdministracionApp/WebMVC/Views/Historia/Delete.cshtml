@@ -1,0 +1,75 @@
+@model CasosDeUso.DTOs.DTOHistoria.DTOHistoriaDetalle
+
+@{
+    ViewData["Title"] = "Eliminar historia";
+}
+
+<div class="d-flex align-items-center justify-content-center" style="min-height:75vh;">
+    <div class="card shadow-sm" style="width:720px;">
+        <div class="card-body p-4">
+            <div class="text-center mb-3">
+                <h3 class="mt-2">Eliminar historia</h3>
+                <p class="text-muted small">¿Está seguro que desea eliminar esta historia?</p>
+            </div>
+
+            @if (ViewBag.Mensaje != null)
+            {
+                <div class="alert alert-danger">@ViewBag.Mensaje</div>
+            }
+
+            @using (Html.BeginForm("Delete", "Historia", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    @Html.HiddenFor(model => model.Id)
+                    @Html.HiddenFor(model => model.Titulo)
+                    @Html.HiddenFor(model => model.Sinopsis)
+                    @Html.HiddenFor(model => model.Estado)
+                    @Html.HiddenFor(model => model.Categorias)
+                    @Html.HiddenFor(model => model.TituloCapituloInicial)
+                    @Html.HiddenFor(model => model.TextoCapituloInicial)
+                </div>
+
+                @if (Model != null && Model.Id > 0)
+                {
+                    <dl class="row">
+                        <dt class="col-sm-4">Id</dt>
+                        <dd class="col-sm-8">@Model.Id</dd>
+
+                        <dt class="col-sm-4">Título</dt>
+                        <dd class="col-sm-8">@Model.Titulo</dd>
+
+                        <dt class="col-sm-4">Sinopsis</dt>
+                        <dd class="col-sm-8">@Model.Sinopsis</dd>
+
+                        <dt class="col-sm-4">Estado</dt>
+                        <dd class="col-sm-8">@Model.Estado</dd>
+
+                        <dt class="col-sm-4">Categorías</dt>
+                        <dd class="col-sm-8">@Model.Categorias</dd>
+
+                        <dt class="col-sm-4">Título capítulo inicial</dt>
+                        <dd class="col-sm-8">@Model.TituloCapituloInicial</dd>
+
+                        <dt class="col-sm-4">Texto capítulo inicial</dt>
+                        <dd class="col-sm-8"><pre style="white-space:pre-wrap;">@Model.TextoCapituloInicial</pre></dd>
+                    </dl>
+
+                    <div class="text-center mt-3">
+                        <button type="submit" class="btn btn-danger me-2">Eliminar</button>
+                        <a asp-controller="Historia" asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning">No se encontró la historia solicitada.</div>
+
+                    <div class="text-center mt-3">
+                        <a asp-controller="Historia" asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>

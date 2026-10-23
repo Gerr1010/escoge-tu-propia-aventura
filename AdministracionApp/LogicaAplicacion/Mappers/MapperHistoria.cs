@@ -1,6 +1,7 @@
 ﻿using CasosDeUso.DTOs.DTOHistoria;
 using Excepciones;
 using LogicaNegocio.EntidadesNegocio;
+using LogicaNegocio.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +10,8 @@ namespace LogicaAplicacion.Mappers
 {
     public class MapperHistoria
     {
-        public static Historia DTOHistoriaToHistoria(DTOHistoria dtoHistoria, List<Categoria> categorias, Intermedio capituloInicial)
+        // Alta
+        public static Historia DTOHistoriaToHistoria(DTOHistoria dtoHistoria, List<Categoria> categorias)
         {
             if (dtoHistoria == null)
             {
@@ -20,8 +22,40 @@ namespace LogicaAplicacion.Mappers
                 dtoHistoria.Titulo,
                 dtoHistoria.Sinopsis,
                 categorias,
-                capituloInicial
+                dtoHistoria.TituloCapituloInicial,
+                dtoHistoria.TextoCapituloInicial
             );
+        }
+
+        // Update
+        public static Historia DTOHistoriaDetalleToHistoria(DTOHistoriaDetalle dtoHistoria, List<Categoria> categorias)
+        {
+            if (dtoHistoria == null)
+            {
+                throw new HistoriaInvalidaException("Datos incorrectos");
+            }
+
+            Estado estado;
+            switch (dtoHistoria.Estado)
+            {
+                case "Borrador":
+                    estado = Estado.Borrador;
+                    break;
+                case "Publicada":
+                    estado = Estado.Publicada;
+                    break;
+                default:
+                    throw new HistoriaInvalidaException("El estado indicado no es válido");
+            }
+
+            return new Historia()
+            {
+                Titulo = dtoHistoria.Titulo,
+                Sinopsis = dtoHistoria.Sinopsis,
+                Categorias = categorias,
+                Estado = estado,
+                CapituloInicial = new Intermedio(dtoHistoria.TituloCapituloInicial, dtoHistoria.TextoCapituloInicial)
+            };
         }
 
         public static DTOListadoHistoria HistoriaToDTOListadoHistoria(Historia historia)
@@ -50,6 +84,7 @@ namespace LogicaAplicacion.Mappers
                 Sinopsis = historia.Sinopsis,
                 Estado = historia.Estado.ToString(),
                 Categorias = string.Join(", ", historia.Categorias.Select(c => c.Nombre)),
+                CategoriasIds = historia.Categorias.Select(c => c.Id).ToList(),
                 TituloCapituloInicial = historia.CapituloInicial.Titulo,
                 TextoCapituloInicial = historia.CapituloInicial.Texto
             };

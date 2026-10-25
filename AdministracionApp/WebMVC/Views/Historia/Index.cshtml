@@ -4,48 +4,44 @@
     ViewData["Title"] = "Index";
 }
 
+    <a asp-action="Create" class="btn btn-primary mb-3">Crear nueva</a>
 
-    <a asp-action="Create" class="btn btn-primary">Crear nueva</a>
-</p>
-
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.FirstOrDefault().Id)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.FirstOrDefault().Titulo)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.FirstOrDefault().Sinopsis)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.FirstOrDefault().Estado)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.FirstOrDefault().Categorias)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-    @if (Model != null)
+    @if (ViewBag.Mensaje != null)
     {
-        foreach (var item in Model)
-        {
-            <tr>
-                <td>@item.Id</td>
-                <td>@item.Titulo</td>
-                <td>@item.Sinopsis</td>
-                <td>@item.Estado</td>
-                <td>@item.Categorias</td>
-                <td>
-                    <a asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
-                    <a asp-action="Details" asp-route-id="@item.Id">Detalles</a> |
-                    <a asp-action="Delete" asp-route-id="@item.Id">Eliminar</a>
-                </td>
-            </tr>
-        }
+        <div class="alert alert-info">@ViewBag.Mensaje</div>
     }
-    </tbody>
-</table>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-warning">No hay historias para mostrar.</div>
+    }
+    else
+    {
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Sinopsis</th>
+                    <th>Estado</th>
+                    <th>Categorías</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Titulo</td>
+                    <td>@item.Sinopsis</td>
+                    <td>@item.Estado</td>
+                    <td>@item.Categorias</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.Id">Ver detalle</a> |
+                        <a asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+                        <a asp-action="Delete" asp-route-id="@item.Id">Eliminar</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }

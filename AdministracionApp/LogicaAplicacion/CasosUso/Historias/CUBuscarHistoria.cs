@@ -21,7 +21,7 @@ namespace LogicaAplicacion.CasosUso.Historias
 
             if (historia == null)
             {
-                throw new HistoriaInvalidaException("No existe la historia indicada");
+                throw new NotFoundException("No existe la historia indicada");
             }
 
             return Mappers.MapperHistoria.HistoriaToDTOHistoriaDetalle(historia);

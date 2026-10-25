@@ -19,7 +19,7 @@ namespace LogicaAplicacion.CasosUso.Historias
             RepoCategoria = repoCategoria;
         }
 
-        public void Ejecutar(DTOHistoria dtoHistoria)
+        public int Ejecutar(DTOHistoria dtoHistoria)
         {
             if (dtoHistoria == null)
             {
@@ -34,6 +34,7 @@ namespace LogicaAplicacion.CasosUso.Historias
             List<Categoria> categorias = RepoCategoria.ObtenerPorIds(dtoHistoria.CategoriasIds);
             Historia historia = MapperHistoria.DTOHistoriaToHistoria(dtoHistoria, categorias);
             RepoHistoria.Add(historia);
+            return historia.Id;
         }
     }
 }

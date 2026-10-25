@@ -1,6 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
-
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+﻿using CasosDeUso.InterfacesCasosUso.ICUHistoria;
+using Excepciones;
+using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers
 {
@@ -8,36 +8,55 @@ namespace WebApi.Controllers
     [ApiController]
     public class HistoriaController : ControllerBase
     {
-        // GET: api/<HistoriaController>
+        public ICUListadoHistoria CUListadoHistoria { get; set; }
+
+        public ICUBuscarHistoria CUBuscarHistoria { get; set; }
+
+        public HistoriaController(ICUListadoHistoria cuListadoHistoria, ICUBuscarHistoria cuBuscarHistoria)
+        {
+            CUListadoHistoria = cuListadoHistoria;
+            CUBuscarHistoria = cuBuscarHistoria;
+        }
+
+        // GET api/Historia/5
+        [HttpGet("{id}", Name = "GetHistoria")]
+        public IActionResult Get(int id)
+        {
+            try
+            {
+                if (id > 0)
+                {
+                    return Ok(CUBuscarHistoria.Ejecutar(id));
+                }
+
+                return BadRequest("El id no es correcto");
+            }
+            catch (HistoriaInvalidaException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+            catch (NotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, "Error");
+            }
+        }
+
+        // GET: api/Historia
         [HttpGet]
-        public IEnumerable<string> Get()
+        public IActionResult Get()
         {
-            return new string[] { "value1", "value2" };
-        }
-
-        // GET api/<HistoriaController>/5
-        [HttpGet("{id}")]
-        public string Get(int id)
-        {
-            return "value";
-        }
-
-        // POST api/<HistoriaController>
-        [HttpPost]
-        public void Post([FromBody] string value)
-        {
-        }
-
-        // PUT api/<HistoriaController>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
-        {
-        }
-
-        // DELETE api/<HistoriaController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
+            try
+            {
+                return Ok(CUListadoHistoria.Ejecutar());
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, "Error");
+            }
         }
     }
 }

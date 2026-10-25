@@ -1,5 +1,15 @@
-
-using System.Runtime.InteropServices;
+using CasosDeUso.InterfacesCasosUso.ICUCapitulo;
+using CasosDeUso.InterfacesCasosUso.ICUCategoria;
+using CasosDeUso.InterfacesCasosUso.ICUHistoria;
+using CasosDeUso.InterfacesCasosUso.ICUUsuario;
+using LogicaAccesoDatos;
+using LogicaAplicacion.CasosUso.Capitulos;
+using LogicaAplicacion.CasosUso.Categorias;
+using LogicaAplicacion.CasosUso.Historias;
+using LogicaAplicacion.CasosUso.Logins;
+using LogicaAplicacion.CasosUso.Usuarios;
+using LogicaNegocio.InterfacesRepositorio;
+using Microsoft.EntityFrameworkCore;
 
 namespace WebApi
 {
@@ -10,7 +20,8 @@ namespace WebApi
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllers();
+
             builder.Services.AddScoped<IRepositorioUsuario, RepositorioUsuario>();
             builder.Services.AddScoped<ICULogin, CULogin>();
             builder.Services.AddScoped<ICUAltaUsuario, CUAltaUsuario>();
@@ -26,13 +37,11 @@ namespace WebApi
             builder.Services.AddScoped<ICUModificarHistoria, CUModificarHistoria>();
             builder.Services.AddScoped<ICUAltaCapitulo, CUAltaCapitulo>();
 
-
             string cadenaConexion = builder.Configuration.GetConnectionString("CadenaConexion");
 
             builder.Services.AddDbContext<EscogeTuAventuraContext>(options =>
                 options.UseSqlServer(cadenaConexion));
 
-            builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
 
@@ -47,7 +56,6 @@ namespace WebApi
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
-
 
             app.MapControllers();
 

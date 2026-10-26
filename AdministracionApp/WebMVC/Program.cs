@@ -29,6 +29,10 @@ builder.Services.AddScoped<ICUListadoIntermedio, CUListadoIntermedio>();
 builder.Services.AddScoped<ICUEliminarHistoria, CUEliminarHistoria>();
 builder.Services.AddScoped<ICUModificarHistoria, CUModificarHistoria>();
 builder.Services.AddScoped<ICUAltaCapitulo, CUAltaCapitulo>();
+builder.Services.AddScoped<ICUListadoFinalesHistoria, CUListadoFinalesHistoria>();
+builder.Services.AddScoped<IRepositorioLectura, RepositorioLectura>();
+builder.Services.AddScoped<ICURankingUsuario, CURankingUsuario>();
+builder.Services.AddScoped<ICURankingHistoria, CURankingHistoria>();
 
 
 string cadenaConexion = builder.Configuration.GetConnectionString("CadenaConexion");

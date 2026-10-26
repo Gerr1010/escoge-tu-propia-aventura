@@ -108,5 +108,22 @@ namespace LogicaAccesoDatos
 
             Contexto.SaveChanges();
         }
+
+        public IEnumerable<Final> FindFinales(int idHistoria)
+        {
+            Historia historia = FindById(idHistoria);
+            if (historia == null)
+            {
+                throw new NotFoundException("No existe la historia indicada");
+            }
+
+            //cargo en memoria los intermedios con sus opciones, para poder recorrerlos
+            Contexto.Capitulos.OfType<Intermedio>()
+                .Include(c => c.Opciones)
+                .ThenInclude(o => o.CapituloDestino)
+                .ToList();
+
+            return historia.ObtenerFinales();
+        }
     }
 }

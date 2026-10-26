@@ -34,5 +34,26 @@ namespace LogicaAplicacion.Mappers
                     throw new CapituloInvalidoException("El tipo indicado no es válido");
             }
         }
+
+        public static IEnumerable<DTOListadoFinal> ListadoFinalToListadoDTOFinal(IEnumerable<Final> finales)
+        {
+            List<Final> lista = finales.ToList();
+
+            int maximo = 0;
+            if (lista.Any())
+            {
+                maximo = lista.OrderByDescending(f => f.CantVecesLectoresLlegaron).First().CantVecesLectoresLlegaron;
+            }
+
+            return lista
+                .OrderByDescending(f => f.CantVecesLectoresLlegaron)
+                .Select(f => new DTOListadoFinal
+                {
+                    Id = f.Id,
+                    Titulo = f.Titulo,
+                    CantVecesAlcanzado = f.CantVecesLectoresLlegaron,
+                    EsMasAlcanzado = maximo > 0 && f.CantVecesLectoresLlegaron == maximo
+                });
+        }
     }
 }

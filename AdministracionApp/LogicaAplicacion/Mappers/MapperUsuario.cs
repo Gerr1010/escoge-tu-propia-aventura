@@ -37,5 +37,18 @@ namespace LogicaAplicacion.Mappers
                 rol
             );
         }
+
+        public static IEnumerable<DTORankingUsuario> RankingToListadoDTORanking(IEnumerable<Lectura> lecturasCompletadas)
+        {
+            return lecturasCompletadas
+                .GroupBy(l => l.Usuario.Id)
+                .Select(g => new DTORankingUsuario
+                {
+                    NombreUsuario = g.First().Usuario.NombreUsuario,
+                    NombreCompleto = g.First().Usuario.NombreCompleto,
+                    CantHistoriasLeidas = g.Select(l => l.Historia.Id).Distinct().Count()
+                })
+                .OrderByDescending(r => r.CantHistoriasLeidas);
+        }
     }
 }

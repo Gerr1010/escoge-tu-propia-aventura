@@ -82,5 +82,12 @@ namespace LogicaNegocio.EntidadesNegocio
                 }
             }
         }
+
+        public List<Final> ObtenerFinales()
+        {
+            List<Capitulo> visitados = new List<Capitulo>();
+            Recorrer(CapituloInicial, visitados);
+            return visitados.OfType<Final>().ToList();
+        }
     }
 }

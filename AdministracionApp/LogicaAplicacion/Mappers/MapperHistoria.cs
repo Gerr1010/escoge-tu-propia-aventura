@@ -89,5 +89,18 @@ namespace LogicaAplicacion.Mappers
                 TextoCapituloInicial = historia.CapituloInicial.Texto
             };
         }
+
+        public static IEnumerable<DTORankingHistoria> RankingToListadoDTORankingHistoria(IEnumerable<Lectura> lecturasCompletadas)
+        {
+            return lecturasCompletadas
+                .GroupBy(l => l.Historia.Id)
+                .Select(g => new DTORankingHistoria
+                {
+                    Id = g.Key,
+                    Titulo = g.First().Historia.Titulo,
+                    CantLecturasCompletadas = g.Count()
+                })
+                .OrderByDescending(r => r.CantLecturasCompletadas);
+        }
     }
 }

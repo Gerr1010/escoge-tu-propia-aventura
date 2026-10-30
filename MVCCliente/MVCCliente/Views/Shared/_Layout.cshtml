@@ -29,6 +29,15 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="HistoriaCliente" asp-action="Index">Historias</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="LoginCliente" asp-action="Login">Iniciar sesión</a>
+                        </li>
+                        <li class="nav-item">
+                            <form asp-controller="LoginCliente" asp-action="Logout" method="post">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="nav-link text-dark border-0 bg-transparent">Cerrar sesión</button>
+                            </form>
+                        </li>
                     </ul>
                 </div>
             </div>

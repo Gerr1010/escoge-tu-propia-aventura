@@ -50,5 +50,14 @@ namespace LogicaAplicacion.Mappers
                 })
                 .OrderByDescending(r => r.CantHistoriasLeidas);
         }
+
+        public static DTOUsuarioLogueado UsuarioToDTOUsuarioLogueado(Usuario usuario)
+        {
+            return new DTOUsuarioLogueado()
+            {
+                NombreUsuario = usuario.NombreUsuario,
+                Rol = usuario.Rol.ToString()
+            };
+        }
     }
 }

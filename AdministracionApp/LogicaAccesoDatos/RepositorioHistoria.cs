@@ -26,19 +26,54 @@ namespace LogicaAccesoDatos
 
         public void Delete(int id)
         {
-            Historia historia = Contexto.Historias.SingleOrDefault(h => h.Id == id);
+            Historia historia = FindById(id);
             if (historia == null)
             {
-                throw new HistoriaInvalidaException("No existe la historia indicada");
+                throw new NotFoundException("No existe la historia indicada");
             }
 
             bool tieneLecturas = Contexto.Lecturas.Any(l => l.Historia.Id == id);
             if (tieneLecturas)
             {
-                throw new HistoriaInvalidaException("No se puede eliminar la historia porque tiene lecturas asociadas");
+                throw new ConflictException("No se puede eliminar la historia porque tiene lecturas asociadas");
             }
 
+            //cargo en memoria los intermedios con sus opciones, para poder recorrerlos
+            Contexto.Capitulos.OfType<Intermedio>()
+                .Include(c => c.Opciones)
+                .ThenInclude(o => o.CapituloDestino)
+                .ToList();
+
+            //capítulos que se alcanzan desde esta historia
+            List<Capitulo> capitulosHistoria = historia.ObtenerCapitulos();
+
+            //capítulos que usan las demás historias para no borrar los que son compartidos
+            List<Historia> otrasHistorias = Contexto.Historias
+                .Include(h => h.CapituloInicial)
+                .Where(h => h.Id != id)
+                .ToList();
+
+            List<int> idsCompartidos = otrasHistorias
+                .SelectMany(h => h.ObtenerCapitulos())
+                .Select(c => c.Id)
+                .Distinct()
+                .ToList();
+
+            //los que quedan son exclusivos de esta historia
+            List<Capitulo> capitulosABorrar = capitulosHistoria
+                .Where(c => !idsCompartidos.Contains(c.Id))
+                .ToList();
+
+            List<int> idsABorrar = capitulosABorrar.Select(c => c.Id).ToList();
+
+            //opciones que salen de esos capítulos o llegan a ellos
+            List<Opcion> opciones = Contexto.Opciones
+                .Where(o => idsABorrar.Contains(o.CapituloOrigen.Id) || idsABorrar.Contains(o.CapituloDestino.Id))
+                .ToList();
+
+            Contexto.Opciones.RemoveRange(opciones);
             Contexto.Historias.Remove(historia);
+            Contexto.Capitulos.RemoveRange(capitulosABorrar);
             Contexto.SaveChanges();
         }
 
@@ -67,7 +102,7 @@ namespace LogicaAccesoDatos
             Historia historiaBuscada = FindById(id);
             if (historiaBuscada == null)
             {
-                throw new HistoriaInvalidaException("No existe una historia con ese id");
+                throw new NotFoundException("No existe una historia con ese id");
             }
 
             //al publicar, la estructura de la historia tiene que estar completa

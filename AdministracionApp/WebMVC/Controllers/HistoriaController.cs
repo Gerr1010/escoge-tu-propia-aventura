@@ -162,6 +162,14 @@ namespace WebMVC.Controllers
             {
                 ViewBag.Mensaje = ex.Message;
             }
+            catch (NotFoundException ex)
+            {
+                ViewBag.Mensaje = ex.Message;
+            }
+            catch (ConflictException ex)
+            {
+                ViewBag.Mensaje = ex.Message;
+            }
             catch (Exception ex)
             {
                 ViewBag.Mensaje = "Error";
@@ -227,6 +235,14 @@ namespace WebMVC.Controllers
                 }
             }
             catch (HistoriaInvalidaException ex)
+            {
+                ViewBag.Mensaje = ex.Message;
+            }
+            catch (NotFoundException ex)
+            {
+                ViewBag.Mensaje = ex.Message;
+            }
+            catch (ConflictException ex)
             {
                 ViewBag.Mensaje = ex.Message;
             }

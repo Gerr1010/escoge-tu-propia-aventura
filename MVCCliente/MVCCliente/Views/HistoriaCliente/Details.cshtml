@@ -1,0 +1,40 @@
+@model MVCCliente.Models.DTOs.DTOHistoria.DTOHistoriaDetalle
+
+@{
+    ViewData["Title"] = "Detalle de historia";
+}
+
+<h1>Detalle de historia</h1>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-danger" role="alert">
+        @ViewBag.Mensaje
+    </div>
+}
+
+<div class="card">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Título</dt>
+            <dd class="col-sm-9">@Model.Titulo</dd>
+
+            <dt class="col-sm-3">Sinopsis</dt>
+            <dd class="col-sm-9">@Model.Sinopsis</dd>
+
+            <dt class="col-sm-3">Estado</dt>
+            <dd class="col-sm-9">@Model.Estado</dd>
+
+            <dt class="col-sm-3">Categorías</dt>
+            <dd class="col-sm-9">@Model.Categorias</dd>
+
+            <dt class="col-sm-3">Título del capítulo inicial</dt>
+            <dd class="col-sm-9">@Model.TituloCapituloInicial</dd>
+
+            <dt class="col-sm-3">Texto del capítulo inicial</dt>
+            <dd class="col-sm-9">@Model.TextoCapituloInicial</dd>
+        </dl>
+    </div>
+</div>
+
+<a class="btn btn-secondary mt-3" asp-controller="HistoriaCliente" asp-action="Index">Volver</a>

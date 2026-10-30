@@ -8,6 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace WebMVC.Controllers
 {
+    //Esto deberia ir en el mvc cliente pero ya lo habia hecho en el mvc administrador,
+    //te lo comente por mail y me dijiste que lo deje asi, haciendote acordar de eso con este comentario.
     public class ReporteController : Controller
     {
         private ICUListadoHistoria CUListadoHistoria { get; set; }

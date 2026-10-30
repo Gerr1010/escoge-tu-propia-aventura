@@ -27,9 +27,10 @@ namespace WebApi
             builder.Services.AddScoped<ICUAltaUsuario, CUAltaUsuario>();
             builder.Services.AddScoped<IRepositorioHistoria, RepositorioHistoria>();
             builder.Services.AddScoped<IRepositorioCategoria, RepositorioCategoria>();
+            builder.Services.AddScoped<IRepositorioCapitulo, RepositorioCapitulo>();
+            builder.Services.AddScoped<IRepositorioLectura, RepositorioLectura>();
             builder.Services.AddScoped<ICUAltaHistoria, CUAltaHistoria>();
             builder.Services.AddScoped<ICUBuscarHistoria, CUBuscarHistoria>();
-            builder.Services.AddScoped<IRepositorioCapitulo, RepositorioCapitulo>();
             builder.Services.AddScoped<ICUListadoHistoria, CUListadoHistoria>();
             builder.Services.AddScoped<ICUListadoCategoria, CUListadoCategoria>();
             builder.Services.AddScoped<ICUListadoIntermedio, CUListadoIntermedio>();
@@ -37,7 +38,6 @@ namespace WebApi
             builder.Services.AddScoped<ICUModificarHistoria, CUModificarHistoria>();
             builder.Services.AddScoped<ICUAltaCapitulo, CUAltaCapitulo>();
             builder.Services.AddScoped<ICUListadoFinalesHistoria, CUListadoFinalesHistoria>();
-            builder.Services.AddScoped<IRepositorioLectura, RepositorioLectura>();
             builder.Services.AddScoped<ICURankingUsuario, CURankingUsuario>();
             builder.Services.AddScoped<ICURankingHistoria, CURankingHistoria>();
 
@@ -46,18 +46,34 @@ namespace WebApi
             builder.Services.AddDbContext<EscogeTuAventuraContext>(options =>
                 options.UseSqlServer(cadenaConexion));
 
-            // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-            builder.Services.AddOpenApi();
+            // Swagger (reemplaza a AddOpenApi)
+            builder.Services.AddSwaggerGen(opt => opt.IncludeXmlComments("WebApi.xml"));
+
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("PermitirFrontEnd",
+                    policy => policy.WithOrigins("http://localhost:5166")
+                                    .AllowAnyHeader()
+                                    .AllowAnyMethod());
+            });
 
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
-                app.MapOpenApi();
+                app.UseSwagger();
+                app.UseSwaggerUI(c =>
+                {
+                    // Cambia la ruta base de Swagger UI
+                    c.SwaggerEndpoint("/swagger/v1/swagger.json", "Mi API v1");
+                    c.RoutePrefix = string.Empty; // esto hace que se abra en "/"
+                });
             }
 
             app.UseHttpsRedirection();
+
+            app.UseCors("PermitirFrontEnd");
 
             app.UseAuthorization();
 

@@ -23,7 +23,7 @@ namespace WebApi.Token
             {
                 Subject = new ClaimsIdentity(new Claim[]
                 {
-                    new Claim(ClaimTypes.Email, dtoUsuario.NombreUsuario),
+                    new Claim(ClaimTypes.Name, dtoUsuario.NombreUsuario),
                     new Claim(ClaimTypes.Role, dtoUsuario.Rol),
 
                 }),

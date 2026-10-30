@@ -10,6 +10,8 @@ using LogicaAplicacion.CasosUso.Logins;
 using LogicaAplicacion.CasosUso.Usuarios;
 using LogicaNegocio.InterfacesRepositorio;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 
 namespace WebApi
 {
@@ -40,6 +42,7 @@ namespace WebApi
             builder.Services.AddScoped<ICUListadoFinalesHistoria, CUListadoFinalesHistoria>();
             builder.Services.AddScoped<ICURankingUsuario, CURankingUsuario>();
             builder.Services.AddScoped<ICURankingHistoria, CURankingHistoria>();
+            builder.Services.AddScoped<ICULoginUsuario, CULoginUsuario>();
 
             string cadenaConexion = builder.Configuration.GetConnectionString("CadenaConexion");
 
@@ -55,6 +58,28 @@ namespace WebApi
                     policy => policy.WithOrigins("http://localhost:5166")
                                     .AllowAnyHeader()
                                     .AllowAnyMethod());
+            });
+
+            ////Comienza JWT////
+            var claveSecreta = "ZWRpw6fDo28gZW0gY29tcHV0YWRvcmE=";
+
+            builder.Services.AddAuthentication(aut =>
+            {
+                aut.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                aut.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+            })
+            .AddJwtBearer(aut =>
+            {
+                aut.RequireHttpsMetadata = false;
+                aut.SaveToken = true;
+                aut.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuerSigningKey = true,
+                    IssuerSigningKey = new SymmetricSecurityKey(System.Text.Encoding.ASCII.GetBytes(claveSecreta)),
+                    ValidateIssuer = false,
+                    ValidateAudience = false,
+                    ValidateLifetime = true
+                };
             });
 
             var app = builder.Build();
@@ -75,6 +100,7 @@ namespace WebApi
 
             app.UseCors("PermitirFrontEnd");
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapControllers();

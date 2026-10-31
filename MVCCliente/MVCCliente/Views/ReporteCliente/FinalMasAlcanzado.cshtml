@@ -1,0 +1,73 @@
+﻿@model IEnumerable<MVCCliente.Models.DTOs.DTOCapitulo.DTOListadoFinal>  
+@{
+    ViewBag.Title = "Final más alcanzado";
+    var historias = ViewBag.Historias as IEnumerable<MVCCliente.Models.DTOs.DTOHistoria.DTOListadoHistoria>;
+    int idHistoria = ViewBag.IdHistoria != null ? (int)ViewBag.IdHistoria : 0;
+    string mensaje = ViewBag.Mensaje as string;
+}
+
+<h2>Final más alcanzado</h2>
+
+@if (!string.IsNullOrEmpty(mensaje))
+{
+    <div class="alert alert-warning">@mensaje</div>
+}
+
+<form method="get" asp-controller="ReporteCliente" asp-action="FinalMasAlcanzado" class="mb-4">
+    <div class="mb-3">
+        <label for="idHistoria" class="form-label">Historia</label>
+        <select class="form-select" id="idHistoria" name="idHistoria">
+            <option value="0">-- Seleccione una historia --</option>
+            @if (historias != null)
+            {
+                foreach (var historia in historias)
+                {
+                    if (historia.Id == idHistoria)
+                    {
+                        <option value="@historia.Id" selected>@historia.Titulo</option>
+                    }
+                    else
+                    {
+                        <option value="@historia.Id">@historia.Titulo</option>
+                    }
+                }
+            }
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Ver finales</button>
+</form>
+
+@if (idHistoria > 0)
+{
+    if (!Model.Any())
+    {
+        <div class="alert alert-info">Esta historia no tiene finales.</div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped">
+            <thead class="table-light">
+                <tr>
+                    <th>Título</th>
+                    <th>Veces alcanzado</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var final in Model)
+                {
+                    <tr>
+                        <td>@final.Titulo</td>
+                        <td>@final.CantVecesAlcanzado</td>
+                        <td>
+                            @if (final.EsMasAlcanzado)
+                            {
+                                <span class="badge bg-success">Más alcanzado</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}

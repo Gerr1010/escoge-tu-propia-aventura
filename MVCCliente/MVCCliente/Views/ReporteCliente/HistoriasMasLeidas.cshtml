@@ -1,0 +1,44 @@
+﻿@model IEnumerable<MVCCliente.Models.DTOs.DTOHistoria.DTORankingHistoria>
+@{
+    ViewData["Title"] = "Historias más leídas";
+    var mensaje = ViewBag.Mensaje as string;
+    var ranking = Model?.ToList() ?? new List<MVCCliente.Models.DTOs.DTOHistoria.DTORankingHistoria>();
+}
+
+<h2>Historias más leídas</h2>
+
+@if (!string.IsNullOrEmpty(mensaje))
+{
+    <div class="alert alert-danger" role="alert">
+        @mensaje
+    </div>
+}
+
+@if (!ranking.Any())
+{
+    <div class="alert alert-info" role="alert">
+        Todavía no hay historias leídas
+    </div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Posición</th>
+                <th>Historia</th>
+                <th>Lecturas completadas</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < ranking.Count; i++)
+            {
+                <tr>
+                    <td>@(i + 1)</td>
+                    <td>@ranking[i].Titulo</td>
+                    <td>@ranking[i].CantLecturasCompletadas</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

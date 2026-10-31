@@ -1,0 +1,48 @@
+﻿@model IEnumerable<MVCCliente.Models.DTOs.DTOUsuario.DTORankingUsuario>
+@{
+    ViewData["Title"] = "Usuarios más leídos";
+    var mensaje = ViewBag.Mensaje as string;
+    var ranking = Model ?? Enumerable.Empty<MVCCliente.Models.DTOs.DTOUsuario.DTORankingUsuario>();
+    int pos = 1;
+}
+
+<h2>Usuarios más leídos</h2>
+
+@if (!string.IsNullOrEmpty(mensaje))
+{
+    <div class="alert alert-danger" role="alert">
+        @mensaje
+    </div>
+}
+
+@if (!ranking.Any())
+{
+    <div class="alert alert-info" role="alert">
+        Todavía no hay lecturas completadas
+    </div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Posición</th>
+                <th>Usuario</th>
+                <th>Nombre completo</th>
+                <th>Historias leídas</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var usuario in ranking)
+            {
+                <tr>
+                    <td>@pos</td>
+                    <td>@usuario.NombreUsuario</td>
+                    <td>@usuario.NombreCompleto</td>
+                    <td>@usuario.CantHistoriasLeidas</td>
+                </tr>
+                pos++;
+            }
+        </tbody>
+    </table>
+}

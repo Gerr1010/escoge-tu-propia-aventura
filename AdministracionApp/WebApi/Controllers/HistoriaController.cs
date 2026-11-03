@@ -13,11 +13,13 @@ namespace WebApi.Controllers
         public ICUListadoHistoria CUListadoHistoria { get; set; }
 
         public ICUBuscarHistoria CUBuscarHistoria { get; set; }
+        public ICUListadoHistoriaPublicada CUListadoHistoriaPublicada { get; set; }
 
-        public HistoriaController(ICUListadoHistoria cuListadoHistoria, ICUBuscarHistoria cuBuscarHistoria)
+        public HistoriaController(ICUListadoHistoria cuListadoHistoria, ICUBuscarHistoria cuBuscarHistoria, ICUListadoHistoriaPublicada cuListadoHistoriaPublicada)
         {
             CUListadoHistoria = cuListadoHistoria;
             CUBuscarHistoria = cuBuscarHistoria;
+            CUListadoHistoriaPublicada = cuListadoHistoriaPublicada;
         }
 
         // GET api/Historia/5
@@ -54,6 +56,24 @@ namespace WebApi.Controllers
             try
             {
                 return Ok(CUListadoHistoria.Ejecutar());
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, "Error");
+            }
+        }
+
+        // GET api/Historia/Publicadas?idCategoria=3
+        [HttpGet("Publicadas")]
+        public IActionResult GetPublicadas(int idCategoria = 0)
+        {
+            try
+            {
+                return Ok(CUListadoHistoriaPublicada.Ejecutar(idCategoria));
+            }
+            catch (HistoriaInvalidaException ex)
+            {
+                return BadRequest(ex.Message);
             }
             catch (Exception ex)
             {

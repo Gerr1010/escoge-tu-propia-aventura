@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Historias";
+    var idCategoria = (int)ViewBag.IdCategoria;
 }
 
 <h1>Historias</h1>
@@ -10,6 +11,40 @@
 {
     <div class="alert alert-danger" role="alert">
         @ViewBag.Mensaje
+    </div>
+}
+
+<form asp-controller="HistoriaCliente" asp-action="Index" method="get" class="mb-3">
+    <label for="idCategoria" class="form-label">Categoría</label>
+    <select id="idCategoria" name="idCategoria" class="form-select">
+        @if (idCategoria == 0)
+        {
+            <option value="0" selected>Todas las categorías</option>
+        }
+        else
+        {
+            <option value="0">Todas las categorías</option>
+        }
+
+        @foreach (var categoria in (IEnumerable<MVCCliente.Models.DTOs.DTOCategoria.DTOListadoCategoria>)ViewBag.Categorias)
+        {
+            @if (categoria.Id == idCategoria)
+            {
+                <option value="@categoria.Id" selected>@categoria.Nombre</option>
+            }
+            else
+            {
+                <option value="@categoria.Id">@categoria.Nombre</option>
+            }
+        }
+    </select>
+    <button type="submit" class="btn btn-primary mt-2">Filtrar</button>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info" role="alert">
+        No hay historias para mostrar
     </div>
 }
 

@@ -43,6 +43,7 @@ namespace WebApi
             builder.Services.AddScoped<ICURankingUsuario, CURankingUsuario>();
             builder.Services.AddScoped<ICURankingHistoria, CURankingHistoria>();
             builder.Services.AddScoped<ICULoginUsuario, CULoginUsuario>();
+            builder.Services.AddScoped<ICUListadoHistoriaPublicada, CUListadoHistoriaPublicada>();
 
             string cadenaConexion = builder.Configuration.GetConnectionString("CadenaConexion");
 

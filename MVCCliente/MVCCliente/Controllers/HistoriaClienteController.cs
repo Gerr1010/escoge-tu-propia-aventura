@@ -1,5 +1,6 @@
 ﻿    using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using MVCCliente.Models.DTOs.DTOCategoria;
 using MVCCliente.Models.DTOs.DTOHistoria;
 using Newtonsoft.Json;
 using System.Net;
@@ -10,15 +11,17 @@ namespace MVCCliente.Controllers
     public class HistoriaClienteController : Controller
     {
         public string URLBase;
+        public string URLBaseCategoria;
 
         public HistoriaClienteController(IConfiguration configuration)
         {
             URLBase = configuration.GetValue<string>("URLBase");
+            URLBaseCategoria = URLBase + "Categoria";
             URLBase += "Historia";
         }
 
-        // GET: HistoriaClienteController
-        public ActionResult Index()
+        // GET: HistoriaClienteController?idCategoria=3
+        public ActionResult Index(int idCategoria)
         {
             if (HttpContext.Session.GetString("token") == null)
             {
@@ -26,21 +29,32 @@ namespace MVCCliente.Controllers
             }
 
             IEnumerable<DTOListadoHistoria> historias = new List<DTOListadoHistoria>();
+            ViewBag.IdCategoria = idCategoria;
+            ViewBag.Categorias = new List<DTOListadoCategoria>();
             try
             {
                 HttpClient client = new HttpClient();
                 client.DefaultRequestHeaders.Authorization =
                     new AuthenticationHeaderValue("Bearer", HttpContext.Session.GetString("token"));
 
-                Task<HttpResponseMessage> tarea = client.GetAsync(URLBase);
-                tarea.Wait();
-                HttpResponseMessage respuesta = tarea.Result;
+                //las categorías para el filtro
+                HttpResponseMessage respCategorias = client.GetAsync(URLBaseCategoria).Result;
+                if (respCategorias.IsSuccessStatusCode)
+                {
+                    string datosCategorias = respCategorias.Content.ReadAsStringAsync().Result;
+                    ViewBag.Categorias = JsonConvert.DeserializeObject<IEnumerable<DTOListadoCategoria>>(datosCategorias);
+                }
+                else if (respCategorias.StatusCode == HttpStatusCode.Unauthorized)
+                {
+                    HttpContext.Session.Clear();
+                    return RedirectToAction("Login", "LoginCliente");
+                }
+
+                //las historias publicadas
+                HttpResponseMessage respuesta = client.GetAsync(URLBase + "/Publicadas?idCategoria=" + idCategoria).Result;
                 if (respuesta.IsSuccessStatusCode)
                 {
-                    HttpContent contenido = respuesta.Content;
-                    Task<string> datosRespuesta = contenido.ReadAsStringAsync();
-                    datosRespuesta.Wait();
-                    string datos = datosRespuesta.Result;
+                    string datos = respuesta.Content.ReadAsStringAsync().Result;
                     historias = JsonConvert.DeserializeObject<IEnumerable<DTOListadoHistoria>>(datos);
                 }
                 else if (respuesta.StatusCode == HttpStatusCode.Unauthorized)

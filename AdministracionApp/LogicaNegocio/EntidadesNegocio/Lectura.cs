@@ -1,6 +1,8 @@
-﻿using LogicaNegocio.InterfacesDominio;
+﻿using Excepciones;
+using LogicaNegocio.InterfacesDominio;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 
 namespace LogicaNegocio.EntidadesNegocio
@@ -24,6 +26,32 @@ namespace LogicaNegocio.EntidadesNegocio
         }
 
         public Lectura() { }
+
+        public void Avanzar(int idOpcion)
+        {
+            if (FechaFinalizacion != null)
+            {
+                throw new LecturaInvalidaException("La lectura ya terminó, hay que iniciar una nueva");
+            }
+
+            if (CapituloActual is Intermedio intermedio)
+            {
+                Opcion opcion = intermedio.Opciones.FirstOrDefault(o => o.Id == idOpcion);
+                if (opcion == null)
+                {
+                    throw new LecturaInvalidaException("La opción no corresponde al capítulo actual");
+                }
+
+                CapituloActual = opcion.CapituloDestino;
+
+                if (CapituloActual is Final final)
+                {
+                    final.IncrementarContador();
+                    FinalAlcanzado = final;
+                    FechaFinalizacion = DateTime.Now;
+                }
+            }
+        }
 
         public void Validar()
         {

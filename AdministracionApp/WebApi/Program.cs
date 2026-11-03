@@ -1,16 +1,18 @@
 using CasosDeUso.InterfacesCasosUso.ICUCapitulo;
 using CasosDeUso.InterfacesCasosUso.ICUCategoria;
 using CasosDeUso.InterfacesCasosUso.ICUHistoria;
+using CasosDeUso.InterfacesCasosUso.ICULectura;
 using CasosDeUso.InterfacesCasosUso.ICUUsuario;
 using LogicaAccesoDatos;
 using LogicaAplicacion.CasosUso.Capitulos;
 using LogicaAplicacion.CasosUso.Categorias;
 using LogicaAplicacion.CasosUso.Historias;
+using LogicaAplicacion.CasosUso.Lecturas;
 using LogicaAplicacion.CasosUso.Logins;
 using LogicaAplicacion.CasosUso.Usuarios;
 using LogicaNegocio.InterfacesRepositorio;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
 namespace WebApi
@@ -44,6 +46,9 @@ namespace WebApi
             builder.Services.AddScoped<ICURankingHistoria, CURankingHistoria>();
             builder.Services.AddScoped<ICULoginUsuario, CULoginUsuario>();
             builder.Services.AddScoped<ICUListadoHistoriaPublicada, CUListadoHistoriaPublicada>();
+            builder.Services.AddScoped<ICUIniciarLectura, CUIniciarLectura>();
+            builder.Services.AddScoped<ICUAvanzarLectura, CUAvanzarLectura>();
+            builder.Services.AddScoped<ICUBuscarLectura, CUBuscarLectura>();
 
             string cadenaConexion = builder.Configuration.GetConnectionString("CadenaConexion");
 

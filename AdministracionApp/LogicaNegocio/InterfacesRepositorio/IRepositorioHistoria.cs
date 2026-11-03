@@ -8,5 +8,6 @@ namespace LogicaNegocio.InterfacesRepositorio
     public interface IRepositorioHistoria : IRepository<Historia>
     {
         IEnumerable<Final> FindFinales(int idHistoria);
+        IEnumerable<Historia> FindPublicadas(int idCategoria);
     }
 }

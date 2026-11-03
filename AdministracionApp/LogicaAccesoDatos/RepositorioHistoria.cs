@@ -160,5 +160,14 @@ namespace LogicaAccesoDatos
 
             return historia.ObtenerFinales();
         }
+
+        public IEnumerable<Historia> FindPublicadas(int idCategoria)
+        {
+            return Contexto.Historias
+                .Include(h => h.Categorias)
+                .Where(h => h.Estado == Estado.Publicada
+                         && (idCategoria == 0 || h.Categorias.Any(c => c.Id == idCategoria)))
+                .ToList();
+        }
     }
 }

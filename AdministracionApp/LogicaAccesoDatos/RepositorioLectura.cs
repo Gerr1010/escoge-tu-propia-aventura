@@ -1,4 +1,5 @@
-﻿using LogicaNegocio.EntidadesNegocio;
+﻿using Excepciones;
+using LogicaNegocio.EntidadesNegocio;
 using LogicaNegocio.InterfacesRepositorio;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -18,7 +19,8 @@ namespace LogicaAccesoDatos
 
         public void Add(Lectura item)
         {
-            throw new NotImplementedException();
+            Contexto.Lecturas.Add(item);
+            Contexto.SaveChanges();
         }
 
         public void Delete(int id)
@@ -33,12 +35,43 @@ namespace LogicaAccesoDatos
 
         public Lectura FindById(int id)
         {
-            throw new NotImplementedException();
+            Lectura lectura = Contexto.Lecturas
+                .Include(l => l.Usuario)
+                .Include(l => l.Historia)
+                .Include(l => l.CapituloActual)
+                .Include(l => l.FinalAlcanzado)
+                .FirstOrDefault(l => l.Id == id);
+
+            if (lectura != null)
+            {
+                //se cargan las opciones del capítulo actual, con el capítulo al que lleva cada una
+                Contexto.Opciones
+                    .Include(o => o.CapituloDestino)
+                    .Where(o => o.CapituloOrigen.Id == lectura.CapituloActual.Id)
+                    .ToList();
+            }
+
+            return lectura;
         }
 
         public void Update(int id, Lectura item)
         {
-            throw new NotImplementedException();
+            if (id <= 0)
+            {
+                throw new LecturaInvalidaException("El id de la lectura no es correcto");
+            }
+
+            Lectura lecturaBuscada = FindById(id);
+            if (lecturaBuscada == null)
+            {
+                throw new NotFoundException("No existe la lectura indicada");
+            }
+
+            lecturaBuscada.CapituloActual = item.CapituloActual;
+            lecturaBuscada.FechaFinalizacion = item.FechaFinalizacion;
+            lecturaBuscada.FinalAlcanzado = item.FinalAlcanzado;
+
+            Contexto.SaveChanges();
         }
 
         public IEnumerable<Lectura> FindCompletadas()

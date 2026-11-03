@@ -1,0 +1,42 @@
+@model MVCCliente.Models.DTOs.DTOLectura.DTOCapituloLectura
+
+@{
+    ViewData["Title"] = "Lectura";
+}
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-danger" role="alert">
+        @ViewBag.Mensaje
+    </div>
+}
+
+@if (Model.Id == 0)
+{
+    <a class="btn btn-secondary" asp-controller="HistoriaCliente" asp-action="Index">Volver a las historias</a>
+}
+else
+{
+    <h1>@Model.Titulo</h1>
+    <p>@Model.Texto</p>
+
+    @if (Model.EsFinal)
+    {
+        <div class="alert alert-info" role="alert">
+            Llegaste a un final
+        </div>
+        <a class="btn btn-secondary" asp-controller="HistoriaCliente" asp-action="Index">Volver a las historias</a>
+    }
+    else
+    {
+        @foreach (var opcion in Model.Opciones)
+        {
+            <form asp-controller="LecturaCliente" asp-action="Avanzar" method="post" class="mb-2">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="idLectura" value="@Model.LecturaId" />
+                <input type="hidden" name="opcionId" value="@opcion.Id" />
+                <button type="submit" class="btn btn-primary">@opcion.Texto</button>
+            </form>
+        }
+    }
+}

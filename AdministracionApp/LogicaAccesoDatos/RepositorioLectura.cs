@@ -82,5 +82,17 @@ namespace LogicaAccesoDatos
                 .Where(l => l.FinalAlcanzado != null)
                 .ToList();
         }
+
+        public IEnumerable<Lectura> FindPorUsuarioYMes(string nombreUsuario, int mes, int anio)
+        {
+            return Contexto.Lecturas
+                .Include(l => l.Historia)
+                .Include(l => l.FinalAlcanzado)
+                .Where(l => l.Usuario.NombreUsuario == nombreUsuario
+                         && l.FechaDeInicio.Month == mes
+                         && l.FechaDeInicio.Year == anio)
+                .OrderByDescending(l => l.FechaDeInicio)
+                .ToList();
+        }
     }
 }

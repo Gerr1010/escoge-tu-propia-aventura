@@ -1,6 +1,10 @@
 ﻿@using Microsoft.AspNetCore.Http
+@{
+    string estilo = Context.Session.GetString("estilo") ?? "claro";
+    string estiloOpuesto = estilo == "oscuro" ? "claro" : "oscuro";
+}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" data-bs-theme="@(estilo == "oscuro" ? "dark" : "light")">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,7 +16,7 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm bg-body border-bottom box-shadow mb-3">
             <div class="container-fluid">
                 <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
@@ -21,12 +25,12 @@
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="LoginCliente" asp-action="Login">Iniciar sesión</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="HistoriaCliente" asp-action="Index">Historias</a>
-                        </li>
+                        @if (Context.Session.GetString("rol") != "Administrador" && Context.Session.GetString("rol") != "Lector")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="LoginCliente" asp-action="Login">Iniciar sesión</a>   @* CAMBIO 1: sin text-dark *@
+                            </li>
+                        }
                         @if (Context.Session.GetString("rol") == "Administrador")
                         {
                             <li class="nav-item">
@@ -39,12 +43,24 @@
                                 <a class="nav-link" asp-controller="ReporteCliente" asp-action="HistoriasMasLeidas">Historias más leídas</a>
                             </li>
                         }
-                        <li class="nav-item">
-                            <form asp-controller="LoginCliente" asp-action="Logout" method="post">
-                                @Html.AntiForgeryToken()
-                                <button type="submit" class="nav-link text-dark border-0 bg-transparent">Cerrar sesión</button>
-                            </form>
-                        </li>
+                        @if (Context.Session.GetString("rol") == "Lector")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="HistoriaCliente" asp-action="Index">Historias</a>   @* CAMBIO 2: sin text-dark *@
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="LecturaCliente" asp-action="Historial">Mi historial</a>
+                            </li>
+                        }
+                        @if (Context.Session.GetString("rol") == "Lector" || Context.Session.GetString("rol") == "Administrador")
+                        {
+                            <li class="nav-item">
+                                <form asp-controller="LoginCliente" asp-action="Logout" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="nav-link border-0 bg-transparent">Cerrar sesión</button>   @* CAMBIO 3: sin text-dark *@
+                                </form>
+                            </li>
+                        }
                     </ul>
                 </div>
             </div>
@@ -57,8 +73,13 @@
     </div>
 
     <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - MVCCliente - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        <div class="container d-flex justify-content-between align-items-center">
+            <p class="mb-0">German Paesch 357128</p>
+            <form asp-controller="Estilo" asp-action="Cambiar" method="post">
+                <input type="hidden" name="estilo" value="@estiloOpuesto" />
+                <input type="hidden" name="urlAnterior" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                <button type="submit" class="btn btn-outline-secondary btn-sm">@(estilo == "oscuro" ? "Modo claro" : "Modo oscuro")</button>
+            </form>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

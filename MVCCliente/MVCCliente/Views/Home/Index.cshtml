@@ -1,8 +1,54 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@using Microsoft.AspNetCore.Http
+
+@{
+    ViewData["Title"] = "Escoge tu propia aventura";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="bg-body-tertiary rounded-3 p-5 mb-4 text-center">
+    <h1>Escoge tu propia aventura</h1>
+    <p>Elegí una historia y decidí cómo termina</p>
+
+    @if (Context.Session.GetString("token") != null)
+    {
+        <h2>Hola, @Context.Session.GetString("nombreUsuario")</h2>
+        <a class="btn btn-primary" asp-controller="HistoriaCliente" asp-action="Index">Ver historias</a>
+        <a class="btn btn-primary" asp-controller="LecturaCliente" asp-action="Historial">Mi historial</a>
+    }
+    else
+    {
+        <a class="btn btn-primary" asp-controller="LoginCliente" asp-action="Login">Iniciar sesión</a>
+    }
 </div>
+
+<div class="row row-cols-1 row-cols-md-3 g-3">
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <p class="card-text">1. Elegí una historia publicada</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <p class="card-text">2. Decidí en cada capítulo qué opción seguir</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <p class="card-text">3. Descubrí tu final, y volvé a leer para encontrar otros</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Context.Session.GetString("rol") == "Administrador")
+{
+    <div class="mt-4">
+        <a class="d-block" asp-controller="ReporteCliente" asp-action="FinalMasAlcanzado">Finales por historia</a>
+        <a class="d-block" asp-controller="ReporteCliente" asp-action="UsuariosMasLeidos">Ranking de usuarios</a>
+        <a class="d-block" asp-controller="ReporteCliente" asp-action="HistoriasMasLeidas">Historias más leídas</a>
+    </div>
+}

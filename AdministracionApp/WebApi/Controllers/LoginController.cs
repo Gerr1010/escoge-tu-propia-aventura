@@ -18,7 +18,6 @@ namespace WebApi.Controllers
             CULoginUsuario = cuLoginUsuario;
         }
 
-        // POST api/Login
         [AllowAnonymous]
         [HttpPost]
         public IActionResult Post([FromBody] DTOLogin dtoLogin)

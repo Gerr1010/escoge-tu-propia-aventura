@@ -22,7 +22,6 @@ namespace WebApi.Controllers
             CUListadoHistoriaPublicada = cuListadoHistoriaPublicada;
         }
 
-        // GET api/Historia/5
         [HttpGet("{id}", Name = "GetHistoria")]
         public IActionResult Get(int id)
         {
@@ -49,7 +48,6 @@ namespace WebApi.Controllers
             }
         }
 
-        // GET: api/Historia
         [HttpGet]
         public IActionResult Get()
         {
@@ -63,7 +61,6 @@ namespace WebApi.Controllers
             }
         }
 
-        // GET api/Historia/Publicadas?idCategoria=3
         [HttpGet("Publicadas")]
         public IActionResult GetPublicadas(int idCategoria = 0)
         {

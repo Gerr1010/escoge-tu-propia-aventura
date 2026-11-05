@@ -49,6 +49,7 @@ namespace WebApi
             builder.Services.AddScoped<ICUIniciarLectura, CUIniciarLectura>();
             builder.Services.AddScoped<ICUAvanzarLectura, CUAvanzarLectura>();
             builder.Services.AddScoped<ICUBuscarLectura, CUBuscarLectura>();
+            builder.Services.AddScoped<ICUHistorialLecturas, CUHistorialLecturas>();
 
             string cadenaConexion = builder.Configuration.GetConnectionString("CadenaConexion");
 

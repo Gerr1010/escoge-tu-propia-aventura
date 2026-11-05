@@ -1,16 +1,76 @@
-﻿@{
+﻿@using Microsoft.AspNetCore.Http
+@{
     ViewData["Title"] = "Inicio";
+    var rol = Context.Session.GetString("rol");
+    var nombreUsuario = Context.Session.GetString("nombreUsuario");
 }
 
 <div class="container py-5">
-    <div class="row align-items-center">
-        <div class="col-md-7">
-            <h1 class="display-5 fw-bold">Administración</h1>
-            <p class="lead text-muted">Panel de administración. Accede con tu cuenta para continuar.</p>
+    <div class="p-5 mb-4 bg-body-tertiary rounded-3 text-center">
+        <h1 class="display-5 fw-bold">Escoge tu propia aventura</h1>
+        <p class="lead">Panel de administración</p>
 
-            <div class="d-flex gap-2">
-                <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg">Iniciar sesión</a>
+        @if (rol == "Administrador")
+        {
+            <p>Hola, @nombreUsuario</p>
+            <div class="d-flex justify-content-center gap-2">
+                <a asp-controller="Historia" asp-action="Index" class="btn btn-outline-secondary">Ver historias</a>
+            </div>
+        }
+        else
+        {
+            <div class="d-flex justify-content-center gap-2">
+                <a asp-controller="Account" asp-action="Login" class="btn btn-primary">Iniciar sesión</a>
+            </div>
+        }
+    </div>
+
+    @if (rol == "Administrador")
+    {
+        <div class="row row-cols-1 row-cols-md-2 g-3">
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h2 class="card-title h4">Historias</h2>
+                        <ul class="list-unstyled mb-0">
+                            <li><a asp-controller="Historia" asp-action="Index">Lista de historias</a></li>
+                            <li><a asp-controller="Historia" asp-action="Create">Crear historia</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h2 class="card-title h4">Capítulos</h2>
+                        <ul class="list-unstyled mb-0">
+                            <li><a asp-controller="Capitulo" asp-action="Create">Crear capítulo</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h2 class="card-title h4">Reportes</h2>
+                        <ul class="list-unstyled mb-0">
+                            <li><a asp-controller="Reporte" asp-action="FinalMasAlcanzado">Finales por historia</a></li>
+                            <li><a asp-controller="Reporte" asp-action="UsuariosMasLeidos">Ranking de usuarios</a></li>
+                            <li><a asp-controller="Reporte" asp-action="HistoriasMasLeidas">Historias más leídas</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h2 class="card-title h4">Usuarios</h2>
+                        <ul class="list-unstyled mb-0">
+                            <li><a asp-controller="Usuario" asp-action="Create">Registrar usuario</a></li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
+    }
 </div>

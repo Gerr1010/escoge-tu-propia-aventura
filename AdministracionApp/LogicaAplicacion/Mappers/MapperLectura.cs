@@ -28,5 +28,17 @@ namespace LogicaAplicacion.Mappers
 
             return dto;
         }
+
+        public static IEnumerable<DTOHistorialLectura> ListadoLecturaToListadoDTOHistorial(IEnumerable<Lectura> lecturas)
+        {
+            return lecturas.Select(l => new DTOHistorialLectura()
+            {
+                LecturaId = l.Id,
+                TituloHistoria = l.Historia.Titulo,
+                FechaInicio = l.FechaDeInicio,
+                Completada = l.FinalAlcanzado != null,
+                TituloFinal = l.FinalAlcanzado != null ? l.FinalAlcanzado.Titulo : null
+            });
+        }
     }
 }

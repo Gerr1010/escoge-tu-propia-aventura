@@ -42,7 +42,6 @@ namespace MVCCliente.Controllers
             return "Error";
         }
 
-        // POST: LecturaCliente/Iniciar
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Iniciar(int idHistoria)
@@ -82,7 +81,6 @@ namespace MVCCliente.Controllers
             return View("Leer", dtoCapitulo);
         }
 
-        // GET: LecturaCliente/Leer?idLectura=7
         public ActionResult Leer(int idLectura)
         {
             if (HttpContext.Session.GetString("token") == null)
@@ -118,7 +116,6 @@ namespace MVCCliente.Controllers
             return View(dtoCapitulo);
         }
 
-        // POST: LecturaCliente/Avanzar
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Avanzar(int idLectura, int opcionId)
@@ -153,6 +150,53 @@ namespace MVCCliente.Controllers
                 ViewBag.Mensaje = "Error";
             }
             return View("Leer", new DTOCapituloLectura());
+        }
+        
+        public ActionResult Historial(int mes, int anio)
+        {
+            if (HttpContext.Session.GetString("token") == null)
+            {
+                return RedirectToAction("Login", "LoginCliente");
+            }
+
+            //si no se eligió nada, se muestra el mes y el año actuales
+            if (mes == 0)
+            {
+                mes = DateTime.Now.Month;
+            }
+            if (anio == 0)
+            {
+                anio = DateTime.Now.Year;
+            }
+            ViewBag.Mes = mes;
+            ViewBag.Anio = anio;
+
+            IEnumerable<DTOHistorialLectura> lecturas = new List<DTOHistorialLectura>();
+            try
+            {
+                HttpClient client = CrearClienteConToken();
+
+                HttpResponseMessage respuesta = client.GetAsync(URLBase + "/Historial?mes=" + mes + "&anio=" + anio).Result;
+                if (respuesta.IsSuccessStatusCode)
+                {
+                    string datos = respuesta.Content.ReadAsStringAsync().Result;
+                    lecturas = JsonConvert.DeserializeObject<IEnumerable<DTOHistorialLectura>>(datos);
+                }
+                else if (respuesta.StatusCode == HttpStatusCode.Unauthorized)
+                {
+                    HttpContext.Session.Clear();
+                    return RedirectToAction("Login", "LoginCliente");
+                }
+                else
+                {
+                    ViewBag.Mensaje = MensajeDeError(respuesta);
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Mensaje = "Error";
+            }
+            return View(lecturas);
         }
     }
 }

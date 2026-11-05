@@ -23,7 +23,6 @@ namespace WebApi.Controllers
             CURankingHistoria = cuRankingHistoria;
         }
 
-        // GET api/Reporte/FinalesHistoria/5
         [HttpGet("FinalesHistoria/{idHistoria}")]
         public IActionResult GetFinalesHistoria(int idHistoria)
         {
@@ -50,7 +49,6 @@ namespace WebApi.Controllers
             }
         }
 
-        // GET api/Reporte/UsuariosMasLeidos
         [HttpGet("UsuariosMasLeidos")]
         public IActionResult GetUsuariosMasLeidos()
         {
@@ -64,7 +62,6 @@ namespace WebApi.Controllers
             }
         }
 
-        // GET api/Reporte/HistoriasMasLeidas
         [HttpGet("HistoriasMasLeidas")]
         public IActionResult GetHistoriasMasLeidas()
         {

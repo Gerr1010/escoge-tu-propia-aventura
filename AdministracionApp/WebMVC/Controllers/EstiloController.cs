@@ -4,7 +4,6 @@ namespace WebMVC.Controllers
 {
     public class EstiloController : Controller
     {
-        // POST: EstiloController/Cambiar
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Cambiar(string estilo, string urlAnterior)

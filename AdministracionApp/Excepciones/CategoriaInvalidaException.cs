@@ -7,5 +7,7 @@ namespace Excepciones
     public class CategoriaInvalidaException : Exception
     {
         public CategoriaInvalidaException(string mensaje) : base(mensaje) { }
+        public CategoriaInvalidaException(string mensaje, Exception inner) : base(mensaje, inner) { }
+
     }
 }

@@ -16,7 +16,6 @@ namespace WebApi.Controllers
             CUListadoCategoria = cuListadoCategoria;
         }
 
-        // GET api/Categoria
         [HttpGet]
         public IActionResult Get()
         {

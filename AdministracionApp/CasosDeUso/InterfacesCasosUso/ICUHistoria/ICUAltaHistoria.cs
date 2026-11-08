@@ -4,6 +4,6 @@ namespace CasosDeUso.InterfacesCasosUso.ICUHistoria
 {
     public interface ICUAltaHistoria
     {
-        int Ejecutar(DTOHistoria dtoHistoria);
+        void Ejecutar(DTOHistoria dtoHistoria, string nombreAdministrador);
     }
 }

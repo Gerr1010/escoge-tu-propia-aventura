@@ -8,8 +8,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace WebMVC.Controllers
 {
-    //Esto deberia ir en el mvc cliente pero ya lo habia hecho en el mvc administrador,
-    //te lo comente por mail y me dijiste que lo deje asi, haciendote acordar de eso con este comentario.
     public class ReporteController : Controller
     {
         private ICUListadoHistoria CUListadoHistoria { get; set; }
@@ -26,7 +24,6 @@ namespace WebMVC.Controllers
             CURankingHistoria = cuRankingHistoria;
         }
 
-        // GET: Reporte/HistoriasMasLeidas
         public ActionResult HistoriasMasLeidas()
         {
             IEnumerable<DTORankingHistoria> ranking = new List<DTORankingHistoria>();
@@ -41,7 +38,6 @@ namespace WebMVC.Controllers
             return View(ranking);
         }
 
-        // GET: Reporte/UsuariosMasLeidos
         public ActionResult UsuariosMasLeidos()
         {
             IEnumerable<DTORankingUsuario> ranking = new List<DTORankingUsuario>();
@@ -56,7 +52,6 @@ namespace WebMVC.Controllers
             return View(ranking);
         }
 
-        // GET: Reporte/FinalMasAlcanzado?idHistoria=3
         public ActionResult FinalMasAlcanzado(int idHistoria)
         {
             IEnumerable<DTOListadoFinal> finales = new List<DTOListadoFinal>();

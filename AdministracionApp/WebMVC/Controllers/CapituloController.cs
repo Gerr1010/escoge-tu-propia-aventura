@@ -16,14 +16,17 @@ namespace WebMVC.Controllers
             CUListadoIntermedio = cuListadoIntermedio;
         }
 
-        // GET: CapituloController/Create
-        public ActionResult Create()
+        public ActionResult Create(bool exito = false)
         {
+            if (exito)
+            {
+                ViewBag.Exito = "El capítulo se creó correctamente";
+            }
+
             CargarListaAntecedentes();
             return View();
         }
 
-        // POST: CapituloController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Create(DTOCapitulo dtoCapitulo)
@@ -32,9 +35,8 @@ namespace WebMVC.Controllers
             {
                 if (ModelState.IsValid)
                 {
-                    CUAltaCapitulo.Ejecutar(dtoCapitulo);
-                    ModelState.Clear();
-                    ViewBag.Exito = "El capítulo se creó correctamente";
+                    CUAltaCapitulo.Ejecutar(dtoCapitulo, HttpContext.Session.GetString("nombreUsuario"));
+                    return RedirectToAction(nameof(Create), new { exito = true });
                 }
                 else
                 {

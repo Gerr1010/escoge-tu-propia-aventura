@@ -5,9 +5,11 @@ using CasosDeUso.InterfacesCasosUso.ICUHistoria;
 using CasosDeUso.InterfacesCasosUso.ICUUsuario;
 using Excepciones;
 using Microsoft.AspNetCore.Mvc;
+using WebMVC.Filtros;
 
 namespace WebMVC.Controllers
 {
+    [SoloAdministrador]
     public class ReporteController : Controller
     {
         private ICUListadoHistoria CUListadoHistoria { get; set; }

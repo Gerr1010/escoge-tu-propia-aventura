@@ -2,9 +2,11 @@
 using CasosDeUso.InterfacesCasosUso.ICUUsuario;
 using Excepciones;
 using Microsoft.AspNetCore.Mvc;
+using WebMVC.Filtros;
 
 namespace WebMVC.Controllers
 {
+    [SoloAdministrador]
     public class UsuarioController : Controller
     {
         private ICUAltaUsuario CUAltaUsuario { get; set; }

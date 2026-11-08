@@ -2,9 +2,11 @@
 using CasosDeUso.InterfacesCasosUso.ICUCapitulo;
 using Excepciones;
 using Microsoft.AspNetCore.Mvc;
+using WebMVC.Filtros;
 
 namespace WebMVC.Controllers
 {
+    [SoloAdministrador]
     public class CapituloController : Controller
     {
         private ICUAltaCapitulo CUAltaCapitulo { get; set; }

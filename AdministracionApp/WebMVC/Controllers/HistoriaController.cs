@@ -2,12 +2,14 @@
 using CasosDeUso.InterfacesCasosUso.ICUCategoria;
 using CasosDeUso.InterfacesCasosUso.ICUHistoria;
 using Excepciones;
-using LogicaNegocio.InterfacesRepositorio;
 using LogicaAplicacion.Mappers;
+using LogicaNegocio.InterfacesRepositorio;
 using Microsoft.AspNetCore.Mvc;
+using WebMVC.Filtros;
 
 namespace WebMVC.Controllers
 {
+    [SoloAdministrador]
     public class HistoriaController : Controller
     {
         private ICUAltaHistoria CUAltaHistoria { get; set; }

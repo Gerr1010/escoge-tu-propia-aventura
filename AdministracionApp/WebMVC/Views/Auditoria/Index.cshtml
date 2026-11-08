@@ -1,0 +1,97 @@
+@using CasosDeUso.DTOs.DTOAuditoria
+@model IEnumerable<DTOListadoAuditoria>
+
+@{
+    ViewData["Title"] = "Auditoría";
+}
+
+<h1>Auditoría</h1>
+
+<form method="get" asp-controller="Auditoria" asp-action="Index" class="row g-3 mb-4">
+    <div class="col-md-5">
+        <label for="idHistoria" class="form-label">Historia</label>
+        <select id="idHistoria" name="idHistoria" class="form-select">
+            @if (ViewBag.IdHistoria == 0)
+            {
+                <option value="0" selected>Todas las historias</option>
+            }
+            else
+            {
+                <option value="0">Todas las historias</option>
+            }
+            @foreach (var historia in ViewBag.Historias)
+            {
+                @if (ViewBag.IdHistoria == historia.Id)
+                {
+                    <option value="@historia.Id" selected>@historia.Titulo</option>
+                }
+                else
+                {
+                    <option value="@historia.Id">@historia.Titulo</option>
+                }
+            }
+        </select>
+    </div>
+    <div class="col-md-5">
+        <label for="idAdministrador" class="form-label">Administrador</label>
+        <select id="idAdministrador" name="idAdministrador" class="form-select">
+            @if (ViewBag.IdAdministrador == 0)
+            {
+                <option value="0" selected>Todos los administradores</option>
+            }
+            else
+            {
+                <option value="0">Todos los administradores</option>
+            }
+            @foreach (var administrador in ViewBag.Administradores)
+            {
+                @if (ViewBag.IdAdministrador == administrador.Id)
+                {
+                    <option value="@administrador.Id" selected>@administrador.NombreUsuario</option>
+                }
+                else
+                {
+                    <option value="@administrador.Id">@administrador.NombreUsuario</option>
+                }
+            }
+        </select>
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+    </div>
+</form>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-danger" role="alert">@ViewBag.Mensaje</div>
+}
+else if (!Model.Any())
+{
+    <div class="alert alert-info" role="alert">No hay acciones registradas para el filtro elegido</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Administrador</th>
+                    <th>Acción</th>
+                    <th>Historia</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var auditoria in Model)
+                {
+                    <tr>
+                        <td>@auditoria.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@auditoria.NombreAdministrador</td>
+                        <td>@auditoria.Accion</td>
+                        <td>@(auditoria.TituloHistoria ?? "-")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

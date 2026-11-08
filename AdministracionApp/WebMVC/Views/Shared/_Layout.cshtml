@@ -2,6 +2,7 @@
 @{
     string estilo = Context.Session.GetString("estilo") ?? "claro";
     string estiloOpuesto = estilo == "oscuro" ? "claro" : "oscuro";
+    bool logueado = Context.Session.GetString("rol") == "Administrador";
 }
 <!DOCTYPE html>
 <html lang="es" data-bs-theme="@(estilo == "oscuro" ? "dark" : "light")">
@@ -25,36 +26,36 @@
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Usuario" asp-action="Create">Registrarse</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Account" asp-action="Login">Iniciar sesión</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Historia" asp-action="index">Lista de Historias</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Historia" asp-action="Create">Crear Historia</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Historia" asp-action="Details">Detalles de Historia(borrar despues)</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Capitulo" asp-action="Create">Crear Capítulo</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Reporte" asp-action="FinalMasAlcanzado">Finales por historia</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Reporte" asp-action="UsuariosMasLeidos">Usuarios más leídos</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Reporte" asp-action="HistoriasMasLeidas">Historias más leídas</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Account" asp-action="ConfirmarLogout">Cerrar sesión</a>
-                        </li>
+                        @if (logueado)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Historia" asp-action="index">Lista de Historias</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Historia" asp-action="Create">Crear Historia</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Capitulo" asp-action="Create">Crear Capítulo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Usuario" asp-action="Create">Registrar usuario</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Reporte" asp-action="FinalMasAlcanzado">Finales por historia</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Reporte" asp-action="UsuariosMasLeidos">Usuarios más leídos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Reporte" asp-action="HistoriasMasLeidas">Historias más leídas</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Auditoria" asp-action="Index">Auditoría</a>
+                            </li>
+                            <li class="nav-item ms-auto">
+                                <a class="nav-link" asp-area="" asp-controller="Account" asp-action="ConfirmarLogout">Cerrar sesión</a>
+                            </li>
+                        }
                     </ul>
                 </div>
             </div>
@@ -65,16 +66,16 @@
             @RenderBody()
         </main>
     </div>
-        <footer class="border-top footer text-muted">
-            <div class="container d-flex justify-content-between align-items-center">
-                <p class="mb-0">German Paesch 357128</p>
-                <form asp-controller="Estilo" asp-action="Cambiar" method="post">
-                    <input type="hidden" name="estilo" value="@estiloOpuesto" />
-                    <input type="hidden" name="urlAnterior" value="@(Context.Request.Path + Context.Request.QueryString)" />
-                    <button type="submit" class="btn btn-outline-secondary btn-sm">@(estilo == "oscuro" ? "Modo claro" : "Modo oscuro")</button>
-                </form>
-            </div>
-        </footer>
+    <footer class="border-top footer text-muted">
+        <div class="container d-flex justify-content-between align-items-center">
+            <p class="mb-0">German Paesch 357128</p>
+            <form asp-controller="Estilo" asp-action="Cambiar" method="post">
+                <input type="hidden" name="estilo" value="@estiloOpuesto" />
+                <input type="hidden" name="urlAnterior" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                <button type="submit" class="btn btn-outline-secondary btn-sm">@(estilo == "oscuro" ? "Modo claro" : "Modo oscuro")</button>
+            </form>
+        </div>
+    </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

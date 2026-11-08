@@ -20,24 +20,24 @@ namespace LogicaAccesoDatos
         {
         }
 
-        // Configuración de las relaciones entre entidades hecha por IA ya que daba error al crear la base de datos
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
 
-            // Historia (*) --- (1) Capitulo inicial
+            // Relacion uno a muchos entre Capitulo e Historia, pero con la restriccion de que
+            // no se puede borrar un capitulo si es el capitulo inicial de una historia
             modelBuilder.Entity<Historia>()
                 .HasOne(h => h.CapituloInicial)
                 .WithMany()
                 .HasForeignKey("CapituloInicialId")
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // Historia (*) --- (*) Categoria
+            // Relacion muchos a muchos entre Historia y Categoria
             modelBuilder.Entity<Historia>()
                 .HasMany(h => h.Categorias)
                 .WithMany();
 
-            // Opcion -> Capitulo origen y destino
+            // Capitulo inical y destino obligatorios para una opcion
             modelBuilder.Entity<Opcion>()
                 .HasOne(o => o.CapituloOrigen)
                 .WithMany(ci => ci.Opciones)
@@ -50,20 +50,28 @@ namespace LogicaAccesoDatos
                 .HasForeignKey("CapituloDestinoId")
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // Lectura -> Capitulo actual
+            // La lectura tiene un capitulo actual obligatorio
             modelBuilder.Entity<Lectura>()
                 .HasOne(l => l.CapituloActual)
                 .WithMany()
                 .HasForeignKey("CapituloActualId")
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // Lectura -> Final alcanzado (opcional)
+            // La lectura tiene un final alcanzado opcional
             modelBuilder.Entity<Lectura>()
                 .HasOne(l => l.FinalAlcanzado)
                 .WithMany()
                 .HasForeignKey("FinalAlcanzadoId")
                 .IsRequired(false)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            // La auditoria tiene un historia opcional, ya que puede ser una auditoria de cambios de capitulos
+            modelBuilder.Entity<Auditoria>()
+                .HasOne(a => a.Historia)
+                .WithMany()
+                .HasForeignKey("HistoriaId")
+                .IsRequired(false)
+                .OnDelete(DeleteBehavior.SetNull);
         }
     }
 }

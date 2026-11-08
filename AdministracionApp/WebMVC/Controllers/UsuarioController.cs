@@ -14,19 +14,16 @@ namespace WebMVC.Controllers
             CUAltaUsuario = cuAltaUsuario;
         }
 
-        // GET: UsuarioController
         public ActionResult Index()
         {
             return View();
         }
 
-        // GET: UsuarioController/Create
         public ActionResult Create()
         {
             return View();
         }
 
-        // POST: UsuarioController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Create(DTOUsuario dtoUsuario)

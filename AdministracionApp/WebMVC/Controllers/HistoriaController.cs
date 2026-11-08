@@ -69,14 +69,12 @@ namespace WebMVC.Controllers
             return View(dtoHistoria);
         }
 
-        // GET: HistoriaController/Create
         public ActionResult Create()
         {
             CargarListasDelFormulario();
             return View();
         }
 
-        // POST: HistoriaController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Create(DTOHistoria dtoHistoria)
@@ -85,7 +83,7 @@ namespace WebMVC.Controllers
             {
                 if (ModelState.IsValid)
                 {
-                    CUAltaHistoria.Ejecutar(dtoHistoria);
+                    CUAltaHistoria.Ejecutar(dtoHistoria, HttpContext.Session.GetString("nombreUsuario"));
                     return RedirectToAction(nameof(Index));
                 }
                 else
@@ -111,7 +109,6 @@ namespace WebMVC.Controllers
             ViewBag.Categorias = CUListadoCategoria.Ejecutar();
         }
 
-        // GET: HistoriaController/Delete/5
         public ActionResult Delete(int id)
         {
             DTOHistoriaDetalle dtoHistoria = new DTOHistoriaDetalle();
@@ -138,7 +135,6 @@ namespace WebMVC.Controllers
             return View(dtoHistoria);
         }
 
-        // POST: HistoriaController/Delete/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Delete(int id, DTOHistoriaDetalle dtoHistoria)
@@ -178,7 +174,6 @@ namespace WebMVC.Controllers
             return View(dtoHistoria);
         }
 
-        // GET: HistoriaController/Edit/5
         public ActionResult Edit(int id)
         {
             DTOHistoriaDetalle dtoHistoria = new DTOHistoriaDetalle();
@@ -207,7 +202,6 @@ namespace WebMVC.Controllers
             return View(dtoHistoria);
         }
 
-        // POST: HistoriaController/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Edit(int id, DTOHistoriaDetalle dtoHistoria)
@@ -226,7 +220,7 @@ namespace WebMVC.Controllers
 
                 if (ModelState.IsValid)
                 {
-                    CUModificarHistoria.Ejecutar(dtoHistoria);
+                    CUModificarHistoria.Ejecutar(dtoHistoria, HttpContext.Session.GetString("nombreUsuario"));
                     return RedirectToAction(nameof(Index));
                 }
                 else

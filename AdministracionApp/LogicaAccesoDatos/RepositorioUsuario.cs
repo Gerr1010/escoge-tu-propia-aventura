@@ -1,5 +1,6 @@
 ﻿using Excepciones;
 using LogicaNegocio.EntidadesNegocio;
+using LogicaNegocio.Enums;
 using LogicaNegocio.InterfacesRepositorio;
 using System;
 using System.Collections.Generic;
@@ -60,6 +61,13 @@ namespace LogicaAccesoDatos
             return Contexto.Usuarios
                 .Where(usuario => usuario.NombreUsuario == nombreUsuario)
                 .SingleOrDefault();
+        }
+
+        public IEnumerable<Usuario> FindAdministradores()
+        {
+            return Contexto.Usuarios
+                .Where(usuario => usuario.Rol == Rol.Administrador)
+                .ToList();
         }
     }
 }

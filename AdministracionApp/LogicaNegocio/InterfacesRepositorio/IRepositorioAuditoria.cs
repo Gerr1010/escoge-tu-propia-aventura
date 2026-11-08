@@ -1,11 +1,10 @@
 ﻿using LogicaNegocio.EntidadesNegocio;
-using System;
 using System.Collections.Generic;
-using System.Text;
 
 namespace LogicaNegocio.InterfacesRepositorio
 {
     public interface IRepositorioAuditoria : IRepository<Auditoria>
     {
+        IEnumerable<Auditoria> FindFiltradas(int idHistoria, int idAdministrador);
     }
 }

@@ -15,13 +15,11 @@ namespace WebMVC.Controllers
             CULogin = cuLogin;
         }
 
-        // GET: AccountController/Login
         public ActionResult Login()
         {
             return View();
         }
 
-        // POST: AccountController/Login
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Login(DTOLogin dtoLogin)
@@ -54,13 +52,11 @@ namespace WebMVC.Controllers
             return View(dtoLogin);
         }
 
-        // GET: AccountController/Logout
         public ActionResult ConfirmarLogout()
         {
             return View();
         }
 
-        // POST: AccountController/Logout
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult LogoutConfirmado()

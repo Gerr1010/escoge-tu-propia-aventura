@@ -4,6 +4,6 @@ namespace CasosDeUso.InterfacesCasosUso.ICUCapitulo
 {
     public interface ICUAltaCapitulo
     {
-        void Ejecutar(DTOCapitulo dtoCapitulo);
+        void Ejecutar(DTOCapitulo dtoCapitulo, string nombreAdministrador);
     }
 }

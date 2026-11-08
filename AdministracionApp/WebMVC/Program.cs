@@ -1,8 +1,10 @@
+using CasosDeUso.InterfacesCasosUso.ICUAuditoria;
 using CasosDeUso.InterfacesCasosUso.ICUCapitulo;
 using CasosDeUso.InterfacesCasosUso.ICUCategoria;
 using CasosDeUso.InterfacesCasosUso.ICUHistoria;
 using CasosDeUso.InterfacesCasosUso.ICUUsuario;
 using LogicaAccesoDatos;
+using LogicaAplicacion.CasosUso.Auditorias;
 using LogicaAplicacion.CasosUso.Capitulos;
 using LogicaAplicacion.CasosUso.Categorias;
 using LogicaAplicacion.CasosUso.Historias;
@@ -33,6 +35,9 @@ builder.Services.AddScoped<ICUListadoFinalesHistoria, CUListadoFinalesHistoria>(
 builder.Services.AddScoped<IRepositorioLectura, RepositorioLectura>();
 builder.Services.AddScoped<ICURankingUsuario, CURankingUsuario>();
 builder.Services.AddScoped<ICURankingHistoria, CURankingHistoria>();
+builder.Services.AddScoped<IRepositorioAuditoria, RepositorioAuditoria>();
+builder.Services.AddScoped<ICUListadoAuditoria, CUListadoAuditoria>();
+builder.Services.AddScoped<ICUListadoAdministrador, CUListadoAdministrador>();
 
 
 string cadenaConexion = builder.Configuration.GetConnectionString("CadenaConexion");

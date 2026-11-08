@@ -8,5 +8,6 @@ namespace LogicaNegocio.InterfacesRepositorio
     public interface IRepositorioUsuario : IRepository<Usuario>
     {
         Usuario ObtenerPorNombreUsuario(string nombreUsuario);
+        IEnumerable<Usuario> FindAdministradores();
     }
 }

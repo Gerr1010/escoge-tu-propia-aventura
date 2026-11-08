@@ -59,5 +59,15 @@ namespace LogicaAplicacion.Mappers
                 Rol = usuario.Rol.ToString()
             };
         }
+
+        public static IEnumerable<DTOListadoUsuario> ListadoUsuarioToListadoDTOUsuario(IEnumerable<Usuario> usuarios)
+        {
+            return usuarios.Select(u => new DTOListadoUsuario
+            {
+                Id = u.Id,
+                NombreUsuario = u.NombreUsuario,
+                NombreCompleto = u.NombreCompleto
+            });
+        }
     }
 }

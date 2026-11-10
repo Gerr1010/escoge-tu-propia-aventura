@@ -9,6 +9,8 @@ using WebMVC.Filtros;
 
 namespace WebMVC.Controllers
 {
+    //Los reportes debian ir solo en WebApi y MVCCliente, pero ya lo había implementado acá y te lo dije por mail
+    //me dijiste que te hiciera acordar con un comentario.
     [SoloAdministrador]
     public class ReporteController : Controller
     {

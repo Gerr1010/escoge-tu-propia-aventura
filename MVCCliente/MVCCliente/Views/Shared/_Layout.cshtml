@@ -25,12 +25,6 @@
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
-                        @if (Context.Session.GetString("rol") != "Administrador" && Context.Session.GetString("rol") != "Lector")
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link" asp-area="" asp-controller="LoginCliente" asp-action="Login">Iniciar sesión</a>   @* CAMBIO 1: sin text-dark *@
-                            </li>
-                        }
                         @if (Context.Session.GetString("rol") == "Administrador")
                         {
                             <li class="nav-item">
@@ -46,7 +40,7 @@
                         @if (Context.Session.GetString("rol") == "Lector")
                         {
                             <li class="nav-item">
-                                <a class="nav-link" asp-area="" asp-controller="HistoriaCliente" asp-action="Index">Historias</a>   @* CAMBIO 2: sin text-dark *@
+                                <a class="nav-link" asp-area="" asp-controller="HistoriaCliente" asp-action="Index">Historias</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" asp-controller="LecturaCliente" asp-action="Historial">Mi historial</a>
@@ -57,7 +51,7 @@
                             <li class="nav-item">
                                 <form asp-controller="LoginCliente" asp-action="Logout" method="post">
                                     @Html.AntiForgeryToken()
-                                    <button type="submit" class="nav-link border-0 bg-transparent">Cerrar sesión</button>   @* CAMBIO 3: sin text-dark *@
+                                    <button type="submit" class="nav-link border-0 bg-transparent">Cerrar sesión</button>
                                 </form>
                             </li>
                         }

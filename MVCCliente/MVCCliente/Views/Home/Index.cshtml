@@ -11,8 +11,11 @@
     @if (Context.Session.GetString("token") != null)
     {
         <h2>Hola, @Context.Session.GetString("nombreUsuario")</h2>
-        <a class="btn btn-primary" asp-controller="HistoriaCliente" asp-action="Index">Ver historias</a>
-        <a class="btn btn-primary" asp-controller="LecturaCliente" asp-action="Historial">Mi historial</a>
+        @if (Context.Session.GetString("rol") != "Administrador")
+        {
+            <a class="btn btn-primary" asp-controller="HistoriaCliente" asp-action="Index">Ver historias</a>
+            <a class="btn btn-primary" asp-controller="LecturaCliente" asp-action="Historial">Mi historial</a>
+        }
     }
     else
     {
@@ -20,6 +23,7 @@
     }
 </div>
 
+@if (Context.Session.GetString("rol") != "Administrador"){
 <div class="row row-cols-1 row-cols-md-3 g-3">
     <div class="col">
         <div class="card h-100">
@@ -43,6 +47,7 @@
         </div>
     </div>
 </div>
+}
 
 @if (Context.Session.GetString("rol") == "Administrador")
 {

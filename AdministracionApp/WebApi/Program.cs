@@ -14,6 +14,7 @@ using LogicaNegocio.InterfacesRepositorio;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
 
 namespace WebApi
 {
@@ -57,8 +58,23 @@ namespace WebApi
             builder.Services.AddDbContext<EscogeTuAventuraContext>(options =>
                 options.UseSqlServer(cadenaConexion));
 
-            // Swagger (reemplaza a AddOpenApi)
-            builder.Services.AddSwaggerGen(opt => opt.IncludeXmlComments("WebApi.xml"));
+            builder.Services.AddSwaggerGen(opt =>
+            {
+                opt.IncludeXmlComments("WebApi.xml");
+
+                opt.AddSecurityDefinition("bearer", new OpenApiSecurityScheme
+                {
+                    Type = SecuritySchemeType.Http,
+                    Scheme = "bearer",
+                    BearerFormat = "JWT",
+                    Description = "JWT Authorization header using the Bearer scheme."
+                });
+
+                opt.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+                {
+                    [new OpenApiSecuritySchemeReference("bearer", document)] = []
+                });
+            });
 
             builder.Services.AddCors(options =>
             {

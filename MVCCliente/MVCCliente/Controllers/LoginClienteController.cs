@@ -41,7 +41,7 @@ namespace MVCCliente.Controllers
                         HttpContext.Session.SetString("nombreUsuario", dtoLogueado.NombreUsuario);
                         HttpContext.Session.SetString("rol", dtoLogueado.Rol);
 
-                        return RedirectToAction("Index", "HistoriaCliente");
+                        return RedirectToAction("Index", "Home");
                     }
                     else
                     {
